@@ -44,12 +44,14 @@ nav{display:flex;align-items:center;justify-content:space-between;gap:16px;min-h
 .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px;position:sticky;top:72px;z-index:5;background:var(--c);padding:10px 0}
 .filters button{min-height:44px;padding:0 16px;border:2px solid var(--k);background:transparent;cursor:pointer;font-weight:600;font-size:14px}
 .filters button[aria-pressed=true]{background:var(--k);color:var(--c)}
+.subf{display:flex;gap:6px;align-items:center;margin-left:8px;padding-left:12px;border-left:2px solid var(--b)}
+.filters .sb{border-radius:999px;border-color:var(--o);min-height:40px}.filters .sb[aria-pressed=true]{background:var(--o);color:var(--k);border-color:var(--o)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:20px;padding-bottom:72px}
 .p{background:var(--c2);display:flex;flex-direction:column;border-top:10px solid var(--o)}
 .p .pic{background:var(--c);aspect-ratio:1/1;display:grid;place-items:center;position:relative;margin:14px 14px 0}
-.p .pic svg{width:78%;height:78%}
-.p .pic span{position:absolute;left:10px;bottom:8px;font-size:11px;color:#6b655d}
-.p .pic em{position:absolute;right:10px;top:8px;font-style:normal;font-size:12px}
+.p .pic{overflow:hidden}.p .pic img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}.p:hover .pic img{transform:scale(1.04)}
+.p .pic span{position:absolute;left:10px;bottom:10px;font-size:11px;color:#3b3732;background:rgba(246,242,234,.85);padding:3px 8px;border-radius:999px}
+.p .pic em{position:absolute;right:10px;top:10px;font-style:normal;font-size:12px;background:rgba(246,242,234,.85);padding:3px 8px;border-radius:999px;color:#0B0A0B}
 .p .bd{padding:16px 18px 20px;display:flex;flex-direction:column;gap:12px;flex:1}
 .p h3{font-size:20px}
 .p p{margin:0;font-size:15px}
@@ -75,7 +77,7 @@ aside.on{transform:none}
 .x{width:44px;height:44px;border:0;background:transparent;font-size:26px;cursor:pointer}
 .items{flex:1;overflow:auto;padding:8px 22px}
 .it{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--b)}
-.it .th{width:64px;height:64px;background:var(--c2);display:grid;place-items:center}.it .th svg{width:52px;height:52px}
+.it .th{width:64px;height:64px;background:var(--c2);overflow:hidden}.it .th img{width:100%;height:100%;object-fit:cover;display:block}
 .it h4{margin:0;font-size:15px}
 .it small{display:block;font-size:12px;color:#5c564f}
 .qty{display:flex;align-items:center;gap:4px;margin-top:6px}
@@ -119,7 +121,7 @@ footer small{font-size:13px;color:var(--b)}
 <li><b>1</b> Monte o carrinho</li><li><b>2</b> Envie pelo WhatsApp</li><li><b>3</b> Confirmamos prazo e entrega</li><li><b>4</b> Pagamento por Pix</li>
 </ul>
 <div class="filters" role="group" aria-label="Filtrar por categoria" id="filters"></div>
-<p class="notice m">Imagens ilustrativas. Cada peça é impressa sob encomenda e pode ter pequenas variações de textura, que são marcas das camadas.</p>
+<p class="notice m">Imagens ilustrativas: a peça é impressa sob encomenda na cor que você escolher e pode ter pequenas variações de forma e textura (marcas das camadas).</p>
 <div class="grid" id="grid"></div>
 </main>
 
@@ -150,7 +152,7 @@ footer small{font-size:13px;color:var(--b)}
 {
 const WA='5585996170249';
 const K='#0B0A0B';
-const COLORS=[['Laranja Valp','#DD4814'],['Preto','#2a2827'],['Branco','#F7F5F0'],['Bege','#BCAD8B'],['Cinza','#8C8A87']];
+const COLORS=[['Laranja Valp','#DD4814'],['Preto','#2a2827'],['Branco','#F7F5F0'],['Bege','#BCAD8B'],['Cinza','#8C8A87'],['Dourado','#C9A54A']];
 const S=(c,b)=>b.replaceAll('"C"','"'+c+'"');
 const ART={
 vaso:`<path d="M70 40h60l-6 22c16 14 22 40 18 70-3 22-14 34-42 34s-39-12-42-34c-4-30 2-56 18-70z" fill="C" stroke="${K}" stroke-width="3"/><path d="M84 66v96M100 64v102M116 66v96M70 80c-2 30-2 60 4 80M130 80c2 30 2 60-4 80" stroke="${K}" stroke-width="2" opacity=".35" fill="none"/>`,
@@ -168,6 +170,17 @@ estrela:`<path d="M100 26l20 48 52 4-40 34 13 51-45-28-45 28 13-51-40-34 52-4z" 
 chaveiro:`<circle cx="60" cy="58" r="22" fill="none" stroke="#8C8A87" stroke-width="7"/><rect x="58" y="72" width="112" height="70" rx="16" fill="C" stroke="${K}" stroke-width="3" transform="rotate(-8 114 107)"/><text x="114" y="118" text-anchor="middle" font-family="Archivo,sans-serif" font-stretch="125%" font-weight="800" font-size="34" fill="${K}" transform="rotate(-8 114 107)">ANA</text>`,
 pet:`<path d="M48 82a18 18 0 1 1 26-22h52a18 18 0 1 1 26 22 18 18 0 1 1-26 22H74a18 18 0 1 1-26-22z" fill="C" stroke="${K}" stroke-width="3" transform="translate(0 20)"/><text x="100" y="110" text-anchor="middle" font-family="Archivo,sans-serif" font-stretch="125%" font-weight="800" font-size="26" fill="${K}">THOR</text><circle cx="100" cy="58" r="8" fill="none" stroke="#8C8A87" stroke-width="4"/>`,
 placa:`<path d="M24 150l26-62h100l26 62z" fill="C" stroke="${K}" stroke-width="3"/><path d="M24 150h152v14H24z" fill="${K}"/><text x="100" y="134" text-anchor="middle" font-family="Archivo,sans-serif" font-stretch="125%" font-weight="800" font-size="24" fill="${K}">FABIO</text>`,
+jesus:`<ellipse cx="100" cy="176" rx="56" ry="8" fill="#000" opacity=".1"/><path d="M60 172c-4-30 6-62 40-66 34 4 44 36 40 66z" fill="C" stroke="${K}" stroke-width="3"/><path d="M70 120c8 14 52 14 60 0" stroke="${K}" stroke-width="3" fill="none"/><circle cx="100" cy="76" r="26" fill="#E9C9A8" stroke="${K}" stroke-width="3"/><path d="M74 76c0-22 12-32 26-32s26 10 26 32c-4-8-8-12-8-12-8 14-28 14-36 0 0 0-4 4-8 12z" fill="#5A3A22"/><path d="M88 92c6 10 18 10 24 0" fill="#5A3A22"/><path d="M100 140l-8-8a6 6 0 0 1 8-8 6 6 0 0 1 8 8z" fill="#DD4814" stroke="${K}" stroke-width="2"/>`,
+presepio:`<path d="M26 172V96l74-52 74 52v76" fill="none" stroke="C" stroke-width="10" stroke-linejoin="round"/><path d="M26 172V96l74-52 74 52v76" fill="none" stroke="${K}" stroke-width="2.5" stroke-linejoin="round"/><path d="M100 18l4 10 10 1-8 6 3 10-9-6-9 6 3-10-8-6 10-1z" fill="#C9A54A" stroke="${K}" stroke-width="2"/><g fill="C" stroke="${K}" stroke-width="3"><path d="M52 172c0-26 6-46 18-46s18 20 18 46z"/><circle cx="70" cy="114" r="11"/><path d="M112 172c0-30 6-52 20-52s20 22 20 52z"/><circle cx="132" cy="108" r="12"/><path d="M84 172h32l-4-16H88z"/></g><circle cx="100" cy="150" r="7" fill="#E9C9A8" stroke="${K}" stroke-width="2"/>`,
+cruz:`<rect x="88" y="26" width="24" height="120" fill="C" stroke="${K}" stroke-width="3"/><rect x="58" y="56" width="84" height="22" fill="C" stroke="${K}" stroke-width="3"/><path d="M46 146h108l10 30H36z" fill="C" stroke="${K}" stroke-width="3"/><text x="100" y="168" text-anchor="middle" font-family="Archivo,sans-serif" font-stretch="125%" font-weight="800" font-size="15" fill="${K}">ELE VIVE</text>`,
+pomba:`<circle cx="100" cy="100" r="74" fill="none" stroke="#C9A54A" stroke-width="3" stroke-dasharray="4 8"/><path d="M100 120c-30-4-56-26-70-56 26 10 48 12 64 30-4-24 4-48 22-62-2 26 2 46 14 58 12 12 30 14 40 6-6 14-20 24-36 24l6 26-16-20c-8 2-16 0-24-6z" fill="C" stroke="${K}" stroke-width="3" stroke-linejoin="round"/><circle cx="148" cy="98" r="3" fill="${K}"/>`,
+versiculo:`<path d="M24 158l26-80h100l26 80z" fill="C" stroke="${K}" stroke-width="3"/><path d="M24 158h152v14H24z" fill="${K}"/><text x="100" y="120" text-anchor="middle" font-family="Archivo,sans-serif" font-stretch="125%" font-weight="800" font-size="17" fill="${K}">O SENHOR É</text><text x="100" y="140" text-anchor="middle" font-family="Archivo,sans-serif" font-stretch="125%" font-weight="800" font-size="17" fill="${K}">MEU PASTOR</text><text x="100" y="98" text-anchor="middle" font-family="Space Mono,monospace" font-size="10" fill="${K}">SALMOS 23:1</text>`,
+luzfrase:`<circle cx="100" cy="96" r="80" fill="#F4C46A" opacity=".22"/><rect x="40" y="44" width="120" height="104" rx="10" fill="C" stroke="${K}" stroke-width="3"/><text x="100" y="92" text-anchor="middle" font-family="Archivo,sans-serif" font-stretch="125%" font-weight="800" font-size="22" fill="${K}">DEUS</text><text x="100" y="118" text-anchor="middle" font-family="Archivo,sans-serif" font-stretch="125%" font-weight="800" font-size="22" fill="${K}">É FIEL</text><rect x="52" y="148" width="96" height="18" fill="${K}"/>`,
+biblia:`<path d="M40 170l20-70h80l20 70z" fill="C" stroke="${K}" stroke-width="3"/><path d="M100 60c-14-8-34-10-52-6v60c18-4 38-2 52 6 14-8 34-10 52-6V54c-18-4-38-2-52 6z" fill="#F7F5F0" stroke="${K}" stroke-width="3"/><path d="M100 60v60" stroke="${K}" stroke-width="3"/><path d="M60 70h28M60 82h28M60 94h28M112 70h28M112 82h28M112 94h28" stroke="${K}" stroke-width="2" opacity=".4"/><path d="M98 120l2 30 2-30" stroke="#DD4814" stroke-width="4"/>`,
+chavefe:`<circle cx="60" cy="58" r="22" fill="none" stroke="#8C8A87" stroke-width="7"/><rect x="62" y="70" width="104" height="80" rx="16" fill="C" stroke="${K}" stroke-width="3" transform="rotate(-8 114 110)"/><g transform="rotate(-8 114 110)"><text x="114" y="106" text-anchor="middle" font-family="Archivo,sans-serif" font-stretch="125%" font-weight="800" font-size="30" fill="${K}">FÉ</text><text x="114" y="128" text-anchor="middle" font-family="Space Mono,monospace" font-size="10" fill="${K}">HEBREUS 11:1</text></g>`,
+jesusmaria:`<ellipse cx="100" cy="178" rx="74" ry="8" fill="#000" opacity=".1"/><g stroke="${K}" stroke-width="3"><path d="M30 174c-2-24 4-48 30-50 26 2 32 26 30 50z" fill="C"/><circle cx="60" cy="98" r="20" fill="#E9C9A8"/><path d="M40 98c0-18 10-26 20-26s20 8 20 26c-4-6-6-8-6-8-6 10-22 10-28 0z" fill="#5A3A22"/><path d="M110 174c-2-24 4-48 30-50 26 2 32 26 30 50z" fill="C"/><circle cx="140" cy="98" r="20" fill="#E9C9A8"/><path d="M116 108c0-30 10-42 24-42s24 12 24 42l-6 16c0-20-6-34-18-34s-18 14-18 34z" fill="#3E6FA8"/></g>`,
+terco:`<path d="M60 170l20-108c4-18 36-18 40 0l20 108z" fill="#3E6FA8" stroke="${K}" stroke-width="3"/><path d="M78 170l12-90h20l12 90z" fill="C" stroke="${K}" stroke-width="2.5"/><circle cx="100" cy="74" r="12" fill="#E9C9A8" stroke="${K}" stroke-width="2.5"/><g fill="#C9A54A" stroke="${K}" stroke-width="1"><circle cx="44" cy="96" r="5"/><circle cx="40" cy="110" r="5"/><circle cx="38" cy="124" r="5"/><circle cx="40" cy="138" r="5"/><circle cx="46" cy="152" r="5"/><circle cx="156" cy="96" r="5"/><circle cx="160" cy="110" r="5"/><circle cx="162" cy="124" r="5"/><circle cx="160" cy="138" r="5"/><circle cx="154" cy="152" r="5"/></g><rect x="30" y="170" width="140" height="10" fill="${K}"/>`,
+santinha:`<ellipse cx="100" cy="64" rx="34" ry="8" fill="none" stroke="#C9A54A" stroke-width="4"/><path d="M58 176l18-96c6-30 42-30 48 0l18 96z" fill="C" stroke="${K}" stroke-width="3"/><path d="M84 176l8-80h16l8 80z" fill="#F7F5F0" stroke="${K}" stroke-width="2.5" opacity=".9"/><circle cx="100" cy="90" r="13" fill="#E9C9A8" stroke="${K}" stroke-width="2.5"/><path d="M92 126c4 6 12 6 16 0" stroke="${K}" stroke-width="2.5" fill="none"/>`,
 logo:`<circle cx="62" cy="54" r="20" fill="none" stroke="#8C8A87" stroke-width="7"/><rect x="62" y="64" width="96" height="96" rx="18" fill="#DD4814"/><g transform="translate(76 76) scale(.68)"><path d="M14.08,26.00 L10.00,16.00 L33.00,16.00 L36.86,26.00ZM85.92,26.00 L63.14,26.00 L67.00,16.00 L90.00,16.00Z" fill="#0B0A0B"/><path d="M19.39,39.00 L15.31,29.00 L38.02,29.00 L41.89,39.00ZM84.69,29.00 L80.61,39.00 L58.11,39.00 L61.98,29.00Z" fill="#0B0A0B"/><path d="M24.70,52.00 L20.62,42.00 L43.05,42.00 L46.91,52.00ZM79.38,42.00 L75.30,52.00 L53.09,52.00 L56.95,42.00Z" fill="#0B0A0B"/><path d="M30.01,65.00 L25.93,55.00 L48.07,55.00 L50.00,60.00 L50.00,65.00ZM74.07,55.00 L69.99,65.00 L50.00,65.00 L50.00,60.00 L51.93,55.00Z" fill="#0B0A0B"/><path d="M35.32,78.00 L31.24,68.00 L50.00,68.00 L50.00,78.00ZM68.76,68.00 L64.68,78.00 L50.00,78.00 L50.00,68.00Z" fill="#0B0A0B"/><path d="M36.55,81.00 L50.00,81.00 L50.00,87.00 L39.00,87.00ZM63.45,81.00 L61.00,87.00 L50.00,87.00 L50.00,81.00Z" fill="#0B0A0B"/></g>`,
 display:`<path d="M40 160l20-92h80l20 92z" fill="#EBE5DA" stroke="#BCAD8B" stroke-width="3"/><rect x="40" y="160" width="120" height="12" fill="#BCAD8B"/><g transform="translate(70 80) scale(.6)"><path d="M14.08,26.00 L10.00,16.00 L33.00,16.00 L36.86,26.00ZM85.92,26.00 L63.14,26.00 L67.00,16.00 L90.00,16.00Z" fill="#0B0A0B"/><path d="M19.39,39.00 L15.31,29.00 L38.02,29.00 L41.89,39.00ZM84.69,29.00 L80.61,39.00 L58.11,39.00 L61.98,29.00Z" fill="#0B0A0B"/><path d="M24.70,52.00 L20.62,42.00 L43.05,42.00 L46.91,52.00ZM79.38,42.00 L75.30,52.00 L53.09,52.00 L56.95,42.00Z" fill="#0B0A0B"/><path d="M30.01,65.00 L25.93,55.00 L48.07,55.00 L50.00,60.00 L50.00,65.00ZM74.07,55.00 L69.99,65.00 L50.00,65.00 L50.00,60.00 L51.93,55.00Z" fill="#0B0A0B"/><path d="M35.32,78.00 L31.24,68.00 L50.00,68.00 L50.00,78.00ZM68.76,68.00 L64.68,78.00 L50.00,78.00 L50.00,68.00Z" fill="#0B0A0B"/><path d="M36.55,81.00 L50.00,81.00 L50.00,87.00 L39.00,87.00ZM63.45,81.00 L61.00,87.00 L50.00,87.00 L50.00,81.00Z" fill="#0B0A0B"/></g>`
 };
@@ -187,32 +200,44 @@ const P=[
 {id:'013',cat:'Personalizados',art:'chaveiro',name:'Chaveiro com nome',desc:'Seu nome, inicial ou palavra em relevo.',opts:[['Quantidade',[['1 unidade',19.9],['Kit 5 (nomes iguais ou diferentes)',69.9]]]],pers:'Nome ou palavra'},
 {id:'014',cat:'Personalizados',art:'pet',name:'Plaquinha pet',desc:'Plaquinha de identificação com nome e telefone do tutor.',opts:[['Versão',[['Nome e telefone',29.9],['Com QR code',39.9]]]],pers:'Nome do pet e telefone'},
 {id:'015',cat:'Personalizados',art:'placa',name:'Placa de mesa com nome',desc:'Plaquinha para mesa de escritório, consultório ou recepção.',price:59.9,pers:'Nome e cargo'},
+{id:'018',cat:'Fé',sub:'Cristão',art:'jesus',name:'Mini Jesus sentado',desc:'Jesus sentadinho de 5 cm, com coração. Ótimo para mesa, carro e lembrancinha.',opts:[['Quantidade',[['1 unidade',19.9],['Kit 5',54.9],['Kit 10 (lembrancinha)',99.9]]]]},
+{id:'019',cat:'Fé',sub:'Cristão',art:'presepio',name:'Presépio Sagrada Família',desc:'Presépio minimalista com Maria, José e o menino Jesus sob a estrela.',price:59.9},
+{id:'020',cat:'Fé',sub:'Cristão',art:'cruz',name:'Cruz "Ele vive" de mesa',desc:'Cruz vazia sobre base com a frase Ele vive.',price:49.9},
+{id:'021',cat:'Fé',sub:'Cristão',art:'pomba',name:'Pomba do Espírito Santo',desc:'Pomba de parede com asas abertas. Fica linda em dourado ou branco.',price:39.9},
+{id:'022',cat:'Fé',sub:'Evangélico',art:'versiculo',name:'Placa de versículo',desc:'Placa de mesa com o versículo que você escolher.',price:49.9,pers:'Versículo e referência'},
+{id:'023',cat:'Fé',sub:'Evangélico',art:'luzfrase',name:'Luminária com frase',desc:'Luminária de LED com frase de fé recortada.',opts:[['Frase',[['Deus é fiel',89.9],['Tudo posso naquele que me fortalece',89.9],['Ele vive',89.9]]]]},
+{id:'024',cat:'Fé',sub:'Evangélico',art:'biblia',name:'Porta-Bíblia de mesa',desc:'Suporte para deixar a Bíblia aberta na mesa ou no púlpito.',price:69.9},
+{id:'025',cat:'Fé',sub:'Evangélico',art:'chavefe',name:'Chaveiro com versículo',desc:'Chaveiro com palavra ou versículo. Lembrancinha para culto, EBD e eventos.',opts:[['Quantidade',[['1 unidade',19.9],['Kit 10 (lembrancinha)',89.9]]]],pers:'Palavra ou versículo'},
+{id:'026',cat:'Fé',sub:'Católico',art:'jesusmaria',name:'Mini Jesus e Maria',desc:'Par de miniaturas sentadas de 5 cm.',price:39.9},
+{id:'027',cat:'Fé',sub:'Católico',art:'terco',name:'Porta-terço Nossa Senhora',desc:'Imagem de Nossa Senhora com ganchos para pendurar o terço.',price:44.9},
+{id:'028',cat:'Fé',sub:'Católico',art:'santinha',name:'Nossa Senhora 12 cm',desc:'Imagem de Nossa Senhora para oratório, mesa ou presente.',price:39.9},
 {id:'016',cat:'Empresas',art:'logo',name:'Chaveiro com a sua marca',desc:'Lotes a partir de 30 unidades. Você aprova a amostra antes do lote.',biz:'a partir de R$ 5,90/un',noColor:1},
 {id:'017',cat:'Empresas',art:'display',name:'Display de mesa com logo',desc:'Peça de recepção, vitrine ou evento com o símbolo da sua empresa.',biz:'sob orçamento',noColor:1}
 ];
 const brl=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const art=(a,c)=>`<svg viewBox="0 0 200 200" aria-hidden="true">${S(c,ART[a])}</svg>`;
-const state={};P.forEach(p=>state[p.id]={color:0,opt:0,pers:''});
+const DC={'018':2,'019':3,'020':5,'021':2,'022':2,'023':2,'024':3,'025':5,'026':2,'027':2,'028':2};
+const state={};P.forEach(p=>state[p.id]={color:DC[p.id]??0,opt:0,pers:''});
 let cart=[];try{cart=JSON.parse(localStorage.getItem('valp-cart')||'[]')}catch(e){cart=[]}
 const save=()=>{try{localStorage.setItem('valp-cart',JSON.stringify(cart))}catch(e){}};
-const cats=['Tudo',...new Set(P.map(p=>p.cat))];let cur='Tudo';
+const cats=['Tudo',...new Set(P.map(p=>p.cat))];let cur=location.hash==='#fe'?'Fé':'Tudo',sub='Todos';
 const fl=document.getElementById('filters'),grid=document.getElementById('grid');
-function renderFilters(){fl.innerHTML=cats.map(c=>`<button type="button" aria-pressed="${c===cur}" data-c="${c}">${c}</button>`).join('')}
+function renderFilters(){fl.innerHTML=cats.map(c=>`<button type="button" aria-pressed="${c===cur}" data-c="${c}">${c}</button>`).join('')+(cur==='Fé'?`<span class="subf">${['Todos','Evangélico','Católico'].map(x=>`<button type="button" class="sb" aria-pressed="${x===sub}" data-sub="${x}">${x}</button>`).join('')}</span>`:'')}
 const priceOf=p=>p.opts?p.opts[0][1][state[p.id].opt][1]:p.price;
 function card(p){const s=state[p.id],col=p.noColor?'#DD4814':COLORS[s.color][1];
- if(p.biz)return `<article class="p biz" id="p${p.id}"><div class="pic">${art(p.art,col)}<em class="m">Nº ${p.id}</em><span class="m">ilustração</span></div><div class="bd"><h3 class="d">${p.name}</h3><p>${p.desc}</p><div class="biznote m">${p.biz}</div><div class="row"><a class="btn o" href="https://wa.me/${WA}?text=${encodeURIComponent('Oi! Vim pela loja do Studio Valp e quero um orçamento de: '+p.name+' (Nº '+p.id+').')}">Pedir orçamento</a></div></div></article>`;
- return `<article class="p" id="p${p.id}"><div class="pic">${art(p.art,col)}<em class="m">Nº ${p.id}</em><span class="m">ilustração</span></div><div class="bd"><h3 class="d">${p.name}</h3><p>${p.desc}</p>
+ if(p.biz)return `<article class="p biz" id="p${p.id}"><div class="pic"><img src="img/valp_${p.id}.jpg" alt="${p.name} (imagem ilustrativa)" loading="lazy" width="800" height="800"><em class="m">Nº ${p.id}</em><span class="m">imagem ilustrativa</span></div><div class="bd"><h3 class="d">${p.name}</h3><p>${p.desc}</p><div class="biznote m">${p.biz}</div><div class="row"><a class="btn o" href="https://wa.me/${WA}?text=${encodeURIComponent('Oi! Vim pela loja do Studio Valp e quero um orçamento de: '+p.name+' (Nº '+p.id+').')}">Pedir orçamento</a></div></div></article>`;
+ return `<article class="p" id="p${p.id}"><div class="pic"><img src="img/valp_${p.id}.jpg" alt="${p.name} (imagem ilustrativa)" loading="lazy" width="800" height="800"><em class="m">Nº ${p.id}${p.sub?' · '+p.sub:''}</em><span class="m">imagem ilustrativa</span></div><div class="bd"><h3 class="d">${p.name}</h3><p>${p.desc}</p>
  ${p.opts?`<div class="opt"><label for="o${p.id}">${p.opts[0][0]}</label><select id="o${p.id}" data-o="${p.id}">${p.opts[0][1].map((o,i)=>`<option value="${i}"${i===s.opt?' selected':''}>${o[0]} · ${brl(o[1])}</option>`).join('')}</select></div>`:''}
  <div class="opt"><label>Cor: <b>${COLORS[s.color][0]}</b></label><div class="sw" role="group" aria-label="Cor de ${p.name}">${COLORS.map((c,i)=>`<button type="button" style="background:${c[1]}" aria-label="${c[0]}" aria-pressed="${i===s.color}" data-s="${p.id}" data-i="${i}"></button>`).join('')}</div></div>
  ${p.pers?`<div class="opt"><label for="t${p.id}">${p.pers}</label><input id="t${p.id}" data-t="${p.id}" maxlength="40" value="${esc(s.pers)}" placeholder="Digite aqui"></div>`:''}
  <div class="row"><span class="price">${brl(priceOf(p))}</span><button type="button" class="btn k" data-add="${p.id}">Adicionar</button></div></div></article>`}
-function renderGrid(){grid.innerHTML=P.filter(p=>cur==='Tudo'||p.cat===cur).map(card).join('')}
+function renderGrid(){grid.innerHTML=P.filter(p=>(cur==='Tudo'||p.cat===cur)&&(cur!=='Fé'||sub==='Todos'||p.sub===sub||p.sub==='Cristão')).map(card).join('')}
 function rerender(id){const p=P.find(x=>x.id===id),el=document.getElementById('p'+id);const f=document.activeElement&&document.activeElement.id;el.outerHTML=card(p);if(f){const n=document.getElementById(f);if(n){n.focus();if(n.setSelectionRange){const l=n.value.length;n.setSelectionRange(l,l)}}}}
 const count=document.getElementById('count'),items=document.getElementById('items'),total=document.getElementById('total');
 function renderCart(){count.textContent=cart.reduce((a,i)=>a+i.q,0);
  if(!cart.length){items.innerHTML='<div class="empty">Seu carrinho está vazio.<br>Escolha uma peça na loja.</div>'}
- else items.innerHTML=cart.map((i,n)=>`<div class="it"><div class="th">${art(i.art,i.hex)}</div><div><h4>${esc(i.name)}</h4><small class="m">Nº ${i.id} · ${esc(i.var)}${i.pers?' · “'+esc(i.pers)+'”':''}</small><div class="qty"><button type="button" aria-label="Diminuir" data-m="${n}">−</button><span>${i.q}</span><button type="button" aria-label="Aumentar" data-p="${n}">+</button><button type="button" class="rm" data-r="${n}">remover</button></div></div><b class="m">${brl(i.price*i.q)}</b></div>`).join('');
+ else items.innerHTML=cart.map((i,n)=>`<div class="it"><div class="th"><img src="img/valp_${i.id}.jpg" alt="" loading="lazy"></div><div><h4>${esc(i.name)}</h4><small class="m">Nº ${i.id} · ${esc(i.var)}${i.pers?' · “'+esc(i.pers)+'”':''}</small><div class="qty"><button type="button" aria-label="Diminuir" data-m="${n}">−</button><span>${i.q}</span><button type="button" aria-label="Aumentar" data-p="${n}">+</button><button type="button" class="rm" data-r="${n}">remover</button></div></div><b class="m">${brl(i.price*i.q)}</b></div>`).join('');
  total.textContent=brl(cart.reduce((a,i)=>a+i.price*i.q,0));save()}
 const toast=document.getElementById('toast');let tt;function say(t){toast.textContent=t;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),2200)}
 function add(id){const p=P.find(x=>x.id===id),s=state[id];
@@ -221,7 +246,7 @@ function add(id){const p=P.find(x=>x.id===id),s=state[id];
  const key=id+'|'+v+'|'+s.pers.trim();const ex=cart.find(i=>i.key===key);
  if(ex)ex.q++;else cart.push({key,id,art:p.art,name:p.name,var:v,pers:s.pers.trim(),price:priceOf(p),hex:COLORS[s.color][1],q:1});
  renderCart();say(p.name+' foi para o carrinho.')}
-fl.addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;cur=b.dataset.c;renderFilters();renderGrid()});
+fl.addEventListener('click',e=>{const sb=e.target.closest('[data-sub]');if(sb){sub=sb.dataset.sub;renderFilters();renderGrid();return}const b=e.target.closest('[data-c]');if(!b)return;cur=b.dataset.c;sub='Todos';renderFilters();renderGrid()});
 grid.addEventListener('click',e=>{const sw=e.target.closest('[data-s]');if(sw){state[sw.dataset.s].color=+sw.dataset.i;rerender(sw.dataset.s);return}
  const a=e.target.closest('[data-add]');if(a)add(a.dataset.add)});
 grid.addEventListener('change',e=>{const o=e.target.closest('[data-o]');if(o){state[o.dataset.o].opt=+o.value;rerender(o.dataset.o)}});
