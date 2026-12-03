@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loja · Studio Valp</title>
+<meta name="description" content="Loja do Studio Valp: decoração, utilidades, brinquedos e personalizados impressos em 3D em Fortaleza. Monte o carrinho e finalize pelo WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Space+Mono:wght@400;700&display=swap">
+<style>
+/* VOICE: estúdio que vende como conversa: claro, direto, sem pressão.
+   IDEA: vitrine de oficina: cada peça com número e ficha técnica, como sai da impressora.
+   PICTURE: ilustração de cada peça que muda de cor conforme a escolha do cliente.
+   COLOUR and TYPE: creme, preto, bege e laranja Valp; Archivo expandida + Space Mono.
+   LAYOUT: grade de fichas, filtro em faixa, carrinho como gaveta lateral. */
+:root{--o:#DD4814;--od:#9E3110;--c:#EBE5DA;--c2:#F6F2EA;--b:#BCAD8B;--k:#0B0A0B;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--c);color:var(--k);font:17px/1.55 Archivo,Helvetica,Arial,sans-serif;overflow-x:clip}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+.w{max-width:1240px;margin:0 auto;padding:0 max(5vw,18px)}
+.d{font-family:Archivo,sans-serif;font-stretch:125%;font-weight:800;line-height:1.02;letter-spacing:-.01em;text-wrap:balance;margin:0}
+.m{font-family:'Space Mono',monospace}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;font-family:Archivo,sans-serif;font-stretch:125%;font-weight:800;font-size:14px;text-decoration:none;border:2px solid var(--k);background:transparent;cursor:pointer;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.o{background:var(--o);border-color:var(--o);color:var(--k)}
+.btn.k{background:var(--k);color:var(--c)}
+:focus-visible{outline:3px solid var(--o);outline-offset:3px}
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--c) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid rgba(11,10,11,.12)}
+nav{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px}
+.logo svg{display:block;height:44px;width:auto}
+.links{display:flex;gap:24px;align-items:center;font-size:15px}
+.links a{text-decoration:none}.links a:hover{color:var(--od)}
+.cartbtn{position:relative;min-height:44px;padding:0 16px;font-size:13px}
+.cartbtn b{display:inline-grid;place-items:center;min-width:24px;height:24px;border-radius:12px;background:var(--k);color:var(--c);font-size:12px;padding:0 6px}
+.top{padding:clamp(36px,5vw,64px) 0 24px;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.top h1{font-size:clamp(40px,6vw,76px)}
+.top h1 i{font-style:normal;color:var(--o)}
+.top p{max-width:44ch;margin:0}
+.how{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 28px;padding:0;list-style:none}
+.how li{background:var(--k);color:var(--c);padding:10px 14px;font-size:13px}
+.how li b{color:var(--o)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px;position:sticky;top:72px;z-index:5;background:var(--c);padding:10px 0}
+.filters button{min-height:44px;padding:0 16px;border:2px solid var(--k);background:transparent;cursor:pointer;font-weight:600;font-size:14px}
+.filters button[aria-pressed=true]{background:var(--k);color:var(--c)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:20px;padding-bottom:72px}
+.p{background:var(--c2);display:flex;flex-direction:column;border-top:10px solid var(--o)}
+.p .pic{background:var(--c);aspect-ratio:1/1;display:grid;place-items:center;position:relative;margin:14px 14px 0}
+.p .pic svg{width:78%;height:78%}
+.p .pic span{position:absolute;left:10px;bottom:8px;font-size:11px;color:#6b655d}
+.p .pic em{position:absolute;right:10px;top:8px;font-style:normal;font-size:12px}
+.p .bd{padding:16px 18px 20px;display:flex;flex-direction:column;gap:12px;flex:1}
+.p h3{font-size:20px}
+.p p{margin:0;font-size:15px}
+.price{font-family:Archivo,sans-serif;font-stretch:125%;font-weight:800;font-size:24px;white-space:nowrap}
+.opt label{display:block;font-size:12px;margin-bottom:4px}
+.opt select,.opt input{width:100%;min-height:44px;border:1.5px solid var(--k);background:#fff;padding:0 10px;font-size:16px}
+.sw{display:flex;gap:8px;flex-wrap:wrap}
+.sw button{width:36px;height:36px;border-radius:50%;border:2px solid rgba(11,10,11,.25);cursor:pointer;padding:0}
+.sw button[aria-pressed=true]{outline:3px solid var(--k);outline-offset:2px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:auto;flex-wrap:wrap}
+.p.biz{background:var(--k);color:var(--c);border-top-color:var(--o)}
+.p.biz .pic{background:#1c1a19}
+.p.biz .pic span{color:#9b948c}
+.biznote{font-size:13px;color:var(--b)}
+.notice{font-size:13px;color:#5c564f;margin:-8px 0 24px}
+/* drawer */
+.ov{position:fixed;inset:0;background:rgba(11,10,11,.45);opacity:0;pointer-events:none;transition:opacity .2s;z-index:40}
+.ov.on{opacity:1;pointer-events:auto}
+aside{position:fixed;top:0;right:0;height:100%;width:min(440px,100%);background:var(--c);z-index:50;transform:translateX(100%);transition:transform .25s;display:flex;flex-direction:column;border-left:2px solid var(--k)}
+aside.on{transform:none}
+.ah{display:flex;justify-content:space-between;align-items:center;padding:18px 22px;border-bottom:2px solid var(--k)}
+.ah h2{font-size:24px}
+.x{width:44px;height:44px;border:0;background:transparent;font-size:26px;cursor:pointer}
+.items{flex:1;overflow:auto;padding:8px 22px}
+.it{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--b)}
+.it .th{width:64px;height:64px;background:var(--c2);display:grid;place-items:center}.it .th svg{width:52px;height:52px}
+.it h4{margin:0;font-size:15px}
+.it small{display:block;font-size:12px;color:#5c564f}
+.qty{display:flex;align-items:center;gap:4px;margin-top:6px}
+.qty button{width:32px;height:32px;border:1.5px solid var(--k);background:transparent;cursor:pointer}
+.qty span{min-width:24px;text-align:center}
+.rm{border:0;background:none;color:var(--od);cursor:pointer;font-size:12px;text-decoration:underline;padding:6px 0}
+.empty{text-align:center;padding:48px 10px;color:#5c564f}
+.af{padding:18px 22px;border-top:2px solid var(--k);display:grid;gap:12px;background:var(--c2)}
+.tot{display:flex;justify-content:space-between;align-items:baseline}
+.tot b{font-family:Archivo,sans-serif;font-stretch:125%;font-size:26px}
+.af label{font-size:12px;display:block;margin-bottom:4px}
+.af input,.af select,.af textarea{width:100%;min-height:44px;border:1.5px solid var(--k);background:#fff;padding:8px 10px;font-size:16px}
+.af textarea{min-height:64px;resize:vertical}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.small{font-size:12px;color:#5c564f;margin:0}
+.err{color:var(--od);font-size:13px;margin:0;min-height:1em}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);background:var(--k);color:var(--c);padding:14px 20px;z-index:60;transition:transform .25s;font-size:14px}
+.toast.on{transform:translate(-50%,0)}
+footer{background:var(--k);color:var(--c)}
+.stripes{height:28px;background:repeating-linear-gradient(180deg,var(--o) 0 6px,transparent 6px 9px)}
+.fw{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;padding-block:36px}
+footer .logo svg{height:48px}
+footer small{font-size:13px;color:var(--b)}
+@media(max-width:700px){.links a.hide{display:none}.logo svg{height:36px}.filters{top:64px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.filters button{flex:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="w"><nav aria-label="Principal">
+<a class="logo" href="index.html" aria-label="Studio Valp, página inicial"><svg viewBox="0 0 464.13 168.00" role="img" aria-label="Studio Valp"><rect x="24.00" y="24.00" width="120.00" height="120.00" fill="#0B0A0B"/><path d="M52.97,63.26 L49.44,54.62 L69.31,54.62 L72.65,63.26Z M115.03,63.26 L95.35,63.26 L98.69,54.62 L118.56,54.62Z M57.56,74.50 L54.03,65.86 L73.65,65.86 L76.99,74.50Z M113.97,65.86 L110.44,74.50 L91.01,74.50 L94.35,65.86Z M62.14,85.73 L58.62,77.09 L77.99,77.09 L81.33,85.73Z M109.38,77.09 L105.86,85.73 L86.67,85.73 L90.01,77.09Z M66.73,96.96 L63.20,88.32 L82.33,88.32 L84.00,92.64 L84.00,96.96Z M104.80,88.32 L101.27,96.96 L84.00,96.96 L84.00,92.64 L85.67,88.32Z M71.32,108.19 L67.79,99.55 L84.00,99.55 L84.00,108.19Z M100.21,99.55 L96.68,108.19 L84.00,108.19 L84.00,99.55Z M72.38,110.78 L84.00,110.78 L84.00,115.97 L74.50,115.97Z M95.62,110.78 L93.50,115.97 L84.00,115.97 L84.00,110.78Z" fill="#DD4814"/><path d="M197.156 130.61599999999999 172.0 78.32799999999999H189.176L200.576 103.78799999999998Q201.336 105.23199999999999 202.17200000000003 107.398Q203.008 109.564 203.92000000000002 111.76799999999999Q204.832 113.97199999999998 205.44 115.71999999999998H205.972Q206.57999999999998 114.12399999999998 207.378 111.99599999999998Q208.176 109.86799999999998 209.088 107.70199999999998Q210.0 105.53599999999999 210.76 103.78799999999998L222.312 78.32799999999999H238.804L213.572 130.61599999999999Z" fill="#0B0A0B"/><path d="M235.916 130.61599999999999 261.604 78.32799999999999H278.856L304.544 130.61599999999999H287.748L283.796 122.25599999999999H255.828L251.876 130.61599999999999ZM260.996 110.93199999999999H278.628L273.916 100.29199999999999Q273.612 99.60799999999999 273.08000000000004 98.27799999999999Q272.548 96.94799999999998 271.94 95.46599999999998Q271.332 93.98399999999998 270.876 92.72999999999999Q270.42 91.47599999999998 270.116 90.868H269.584Q269.052 92.23599999999999 268.29200000000003 94.05999999999999Q267.53200000000004 95.88399999999999 266.886 97.55599999999998Q266.24 99.22799999999998 265.708 100.29199999999999Z" fill="#0B0A0B"/><path d="M312.144 130.61599999999999V78.32799999999999H327.572V118.15199999999999H361.16400000000004V130.61599999999999Z" fill="#0B0A0B"/><path d="M369.44800000000004 130.61599999999999V78.32799999999999H409.72800000000007Q414.8960000000001 78.32799999999999 418.73400000000004 80.60799999999998Q422.57200000000006 82.88799999999998 424.73800000000006 86.87799999999999Q426.90400000000005 90.868 426.90400000000005 96.112Q426.90400000000005 101.356 424.70000000000005 105.422Q422.49600000000004 109.48799999999999 418.62 111.72999999999999Q414.744 113.97199999999998 409.5760000000001 113.97199999999998H384.87600000000003V130.61599999999999ZM384.87600000000003 102.49599999999998H405.32000000000005Q408.74000000000007 102.49599999999998 410.52600000000007 100.86199999999998Q412.31200000000007 99.22799999999998 412.31200000000007 96.18799999999999Q412.31200000000007 94.136 411.47600000000006 92.72999999999999Q410.64000000000004 91.32399999999998 409.12000000000006 90.564Q407.6000000000001 89.80399999999999 405.32000000000005 89.80399999999999H384.87600000000003Z" fill="#0B0A0B"/><path d="M426.6000000000001 130.61599999999999V116.70799999999998H443.16800000000006V130.61599999999999Z" fill="#DD4814"/><path d="M185.248 62.512Q182.548 62.512 180.136 62.188Q177.724 61.864 175.88799999999998 61.0Q174.052 60.135999999999996 173.026 58.605999999999995Q172.0 57.076 172.0 54.628Q172.0 54.519999999999996 172.0 54.394Q172.0 54.268 172.036 54.196H176.644Q176.608 54.339999999999996 176.59 54.556Q176.572 54.772 176.572 55.06Q176.572 56.284 177.61599999999999 57.093999999999994Q178.66 57.903999999999996 180.60399999999998 58.282Q182.548 58.66 185.176 58.66Q186.364 58.66 187.534 58.55199999999999Q188.704 58.443999999999996 189.748 58.209999999999994Q190.792 57.976 191.602 57.598Q192.412 57.22 192.898 56.644Q193.384 56.068 193.384 55.312Q193.384 54.232 192.51999999999998 53.566Q191.656 52.9 190.18 52.486000000000004Q188.704 52.072 186.85000000000002 51.802Q184.996 51.532 183.034 51.226Q181.072 50.92 179.236 50.416Q177.4 49.912 175.924 49.120000000000005Q174.448 48.328 173.584 47.05Q172.72 45.772 172.72 43.9Q172.72 42.28 173.494 41.002Q174.268 39.724000000000004 175.816 38.806000000000004Q177.364 37.888000000000005 179.704 37.402Q182.044 36.916 185.212 36.916Q188.416 36.916 190.684 37.455999999999996Q192.952 37.995999999999995 194.392 38.949999999999996Q195.832 39.903999999999996 196.498 41.164Q197.164 42.424 197.164 43.864000000000004V44.476H192.628V43.9Q192.628 43.036 191.74599999999998 42.334Q190.864 41.632000000000005 189.262 41.2Q187.66 40.768 185.536 40.768Q182.764 40.768 181.0 41.146Q179.236 41.524 178.39 42.172Q177.544 42.82 177.544 43.72Q177.544 44.656 178.39 45.25Q179.236 45.844 180.712 46.204Q182.188 46.564 184.04199999999997 46.834Q185.896 47.104 187.858 47.428Q189.82 47.751999999999995 191.656 48.238Q193.492 48.724 194.968 49.55199999999999Q196.444 50.379999999999995 197.308 51.64Q198.172 52.9 198.172 54.736Q198.172 57.58 196.534 59.29Q194.896 61.0 191.998 61.756Q189.1 62.512 185.248 62.512Z" fill="#0B0A0B"/><path d="M231.5992 62.08V41.452H220.5112V37.348H247.3312V41.452H236.2432V62.08Z" fill="#0B0A0B"/><path d="M283.06239999999997 62.512Q278.52639999999997 62.512 275.55639999999994 61.108000000000004Q272.58639999999997 59.704 271.12839999999994 57.094Q269.6704 54.484 269.6704 50.956V37.348H274.3504V50.812Q274.3504 54.556 276.6004 56.572Q278.8504 58.588 283.06239999999997 58.588Q287.23839999999996 58.588 289.5064 56.572Q291.77439999999996 54.556 291.77439999999996 50.812V37.348H296.41839999999996V50.956Q296.41839999999996 54.484 294.96039999999994 57.094Q293.50239999999997 59.704 290.55039999999997 61.108000000000004Q287.59839999999997 62.512 283.06239999999997 62.512Z" fill="#0B0A0B"/><path d="M318.75759999999997 62.08V37.348H331.60959999999994Q336.14559999999994 37.348 339.3675999999999 38.769999999999996Q342.58959999999996 40.192 344.33559999999994 42.946Q346.0815999999999 45.7 346.0815999999999 49.732Q346.0815999999999 53.763999999999996 344.33559999999994 56.5Q342.58959999999996 59.236 339.3675999999999 60.658Q336.14559999999994 62.08 331.60959999999994 62.08ZM323.4015999999999 58.156H331.39359999999994Q333.51759999999996 58.156 335.31759999999997 57.688Q337.1175999999999 57.22 338.4495999999999 56.23Q339.7815999999999 55.239999999999995 340.53759999999994 53.709999999999994Q341.29359999999997 52.18 341.29359999999997 50.128V49.3Q341.29359999999997 47.248 340.53759999999994 45.736000000000004Q339.7815999999999 44.224000000000004 338.4495999999999 43.234Q337.1175999999999 42.244 335.31759999999997 41.757999999999996Q333.51759999999996 41.272 331.39359999999994 41.272H323.4015999999999Z" fill="#0B0A0B"/><path d="M368.4208 62.08V37.348H373.06479999999993V62.08Z" fill="#0B0A0B"/><path d="M411.136 62.512Q406.276 62.512 402.74800000000005 61.036Q399.22 59.559999999999995 397.312 56.69799999999999Q395.404 53.836 395.404 49.732Q395.404 45.556 397.312 42.73Q399.22 39.903999999999996 402.74800000000005 38.41Q406.276 36.916 411.136 36.916Q416.032 36.916 419.578 38.41Q423.124 39.903999999999996 425.014 42.73Q426.904 45.556 426.904 49.732Q426.904 53.836 425.014 56.69799999999999Q423.124 59.559999999999995 419.578 61.036Q416.032 62.512 411.136 62.512ZM411.172 58.588Q413.512 58.588 415.51 58.084Q417.50800000000004 57.58 419.002 56.536Q420.496 55.492 421.32399999999996 53.872Q422.152 52.251999999999995 422.152 50.092V49.263999999999996Q422.152 47.14 421.32399999999996 45.538Q420.496 43.936 419.002 42.891999999999996Q417.50800000000004 41.848 415.51 41.344Q413.512 40.84 411.172 40.84Q408.796 40.84 406.798 41.344Q404.8 41.848 403.30600000000004 42.891999999999996Q401.812 43.936 401.002 45.538Q400.192 47.14 400.192 49.263999999999996V50.092Q400.192 52.251999999999995 401.002 53.872Q401.812 55.492 403.30600000000004 56.536Q404.8 57.58 406.798 58.084Q408.796 58.588 411.172 58.588Z" fill="#0B0A0B"/></svg></a>
+<div class="links"><a class="hide" href="index.html#empresas">Para empresas</a><a class="hide" href="index.html#como">Como funciona</a>
+<button class="btn o cartbtn" id="open" aria-label="Abrir carrinho">Carrinho <b id="count">0</b></button></div>
+</nav></div></header>
+
+<main class="w">
+<section class="top">
+<h1 class="d">Loja<i>.</i></h1>
+<p>Escolha a peça, a cor e o texto. O pedido chega no nosso WhatsApp, a gente confirma o prazo e você paga por Pix.</p>
+</section>
+<ul class="how m" aria-label="Como comprar">
+<li><b>1</b> Monte o carrinho</li><li><b>2</b> Envie pelo WhatsApp</li><li><b>3</b> Confirmamos prazo e entrega</li><li><b>4</b> Pagamento por Pix</li>
+</ul>
+<div class="filters" role="group" aria-label="Filtrar por categoria" id="filters"></div>
+<p class="notice m">Imagens ilustrativas. Cada peça é impressa sob encomenda e pode ter pequenas variações de textura, que são marcas das camadas.</p>
+<div class="grid" id="grid"></div>
+</main>
+
+<div class="ov" id="ov"></div>
+<aside id="cart" aria-label="Carrinho" aria-hidden="true">
+<div class="ah"><h2 class="d">Seu carrinho</h2><button class="x" id="close" aria-label="Fechar carrinho">×</button></div>
+<div class="items" id="items"></div>
+<form class="af" id="form" novalidate>
+<div class="tot"><span>Total das peças</span><b id="total">R$ 0,00</b></div>
+<p class="small">Frete ou entrega combinados no WhatsApp. Pagamento por Pix depois da confirmação.</p>
+<div class="two">
+<div><label for="nome">Seu nome</label><input id="nome" autocomplete="name" required></div>
+<div><label for="entrega">Receber como?</label><select id="entrega"><option>Entrega em Fortaleza</option><option>Retirada combinada</option><option>Envio para outra cidade</option></select></div>
+</div>
+<div><label for="obs">Observações (opcional)</label><textarea id="obs" placeholder="Bairro, prazo desejado, detalhes da peça..."></textarea></div>
+<p class="err" id="err" role="alert"></p>
+<button class="btn o" type="submit" id="send">Enviar pedido pelo WhatsApp</button>
+</form>
+</aside>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<footer><div class="stripes"></div><div class="w fw">
+<a class="logo" href="index.html" aria-label="Studio Valp, página inicial"><svg viewBox="0 0 464.13 168.00" role="img" aria-label="Studio Valp"><rect x="24.00" y="24.00" width="120.00" height="120.00" fill="#DD4814"/><path d="M52.97,63.26 L49.44,54.62 L69.31,54.62 L72.65,63.26Z M115.03,63.26 L95.35,63.26 L98.69,54.62 L118.56,54.62Z M57.56,74.50 L54.03,65.86 L73.65,65.86 L76.99,74.50Z M113.97,65.86 L110.44,74.50 L91.01,74.50 L94.35,65.86Z M62.14,85.73 L58.62,77.09 L77.99,77.09 L81.33,85.73Z M109.38,77.09 L105.86,85.73 L86.67,85.73 L90.01,77.09Z M66.73,96.96 L63.20,88.32 L82.33,88.32 L84.00,92.64 L84.00,96.96Z M104.80,88.32 L101.27,96.96 L84.00,96.96 L84.00,92.64 L85.67,88.32Z M71.32,108.19 L67.79,99.55 L84.00,99.55 L84.00,108.19Z M100.21,99.55 L96.68,108.19 L84.00,108.19 L84.00,99.55Z M72.38,110.78 L84.00,110.78 L84.00,115.97 L74.50,115.97Z M95.62,110.78 L93.50,115.97 L84.00,115.97 L84.00,110.78Z" fill="#0B0A0B"/><path d="M197.156 130.61599999999999 172.0 78.32799999999999H189.176L200.576 103.78799999999998Q201.336 105.23199999999999 202.17200000000003 107.398Q203.008 109.564 203.92000000000002 111.76799999999999Q204.832 113.97199999999998 205.44 115.71999999999998H205.972Q206.57999999999998 114.12399999999998 207.378 111.99599999999998Q208.176 109.86799999999998 209.088 107.70199999999998Q210.0 105.53599999999999 210.76 103.78799999999998L222.312 78.32799999999999H238.804L213.572 130.61599999999999Z" fill="#EBE5DA"/><path d="M235.916 130.61599999999999 261.604 78.32799999999999H278.856L304.544 130.61599999999999H287.748L283.796 122.25599999999999H255.828L251.876 130.61599999999999ZM260.996 110.93199999999999H278.628L273.916 100.29199999999999Q273.612 99.60799999999999 273.08000000000004 98.27799999999999Q272.548 96.94799999999998 271.94 95.46599999999998Q271.332 93.98399999999998 270.876 92.72999999999999Q270.42 91.47599999999998 270.116 90.868H269.584Q269.052 92.23599999999999 268.29200000000003 94.05999999999999Q267.53200000000004 95.88399999999999 266.886 97.55599999999998Q266.24 99.22799999999998 265.708 100.29199999999999Z" fill="#EBE5DA"/><path d="M312.144 130.61599999999999V78.32799999999999H327.572V118.15199999999999H361.16400000000004V130.61599999999999Z" fill="#EBE5DA"/><path d="M369.44800000000004 130.61599999999999V78.32799999999999H409.72800000000007Q414.8960000000001 78.32799999999999 418.73400000000004 80.60799999999998Q422.57200000000006 82.88799999999998 424.73800000000006 86.87799999999999Q426.90400000000005 90.868 426.90400000000005 96.112Q426.90400000000005 101.356 424.70000000000005 105.422Q422.49600000000004 109.48799999999999 418.62 111.72999999999999Q414.744 113.97199999999998 409.5760000000001 113.97199999999998H384.87600000000003V130.61599999999999ZM384.87600000000003 102.49599999999998H405.32000000000005Q408.74000000000007 102.49599999999998 410.52600000000007 100.86199999999998Q412.31200000000007 99.22799999999998 412.31200000000007 96.18799999999999Q412.31200000000007 94.136 411.47600000000006 92.72999999999999Q410.64000000000004 91.32399999999998 409.12000000000006 90.564Q407.6000000000001 89.80399999999999 405.32000000000005 89.80399999999999H384.87600000000003Z" fill="#EBE5DA"/><path d="M426.6000000000001 130.61599999999999V116.70799999999998H443.16800000000006V130.61599999999999Z" fill="#DD4814"/><path d="M185.248 62.512Q182.548 62.512 180.136 62.188Q177.724 61.864 175.88799999999998 61.0Q174.052 60.135999999999996 173.026 58.605999999999995Q172.0 57.076 172.0 54.628Q172.0 54.519999999999996 172.0 54.394Q172.0 54.268 172.036 54.196H176.644Q176.608 54.339999999999996 176.59 54.556Q176.572 54.772 176.572 55.06Q176.572 56.284 177.61599999999999 57.093999999999994Q178.66 57.903999999999996 180.60399999999998 58.282Q182.548 58.66 185.176 58.66Q186.364 58.66 187.534 58.55199999999999Q188.704 58.443999999999996 189.748 58.209999999999994Q190.792 57.976 191.602 57.598Q192.412 57.22 192.898 56.644Q193.384 56.068 193.384 55.312Q193.384 54.232 192.51999999999998 53.566Q191.656 52.9 190.18 52.486000000000004Q188.704 52.072 186.85000000000002 51.802Q184.996 51.532 183.034 51.226Q181.072 50.92 179.236 50.416Q177.4 49.912 175.924 49.120000000000005Q174.448 48.328 173.584 47.05Q172.72 45.772 172.72 43.9Q172.72 42.28 173.494 41.002Q174.268 39.724000000000004 175.816 38.806000000000004Q177.364 37.888000000000005 179.704 37.402Q182.044 36.916 185.212 36.916Q188.416 36.916 190.684 37.455999999999996Q192.952 37.995999999999995 194.392 38.949999999999996Q195.832 39.903999999999996 196.498 41.164Q197.164 42.424 197.164 43.864000000000004V44.476H192.628V43.9Q192.628 43.036 191.74599999999998 42.334Q190.864 41.632000000000005 189.262 41.2Q187.66 40.768 185.536 40.768Q182.764 40.768 181.0 41.146Q179.236 41.524 178.39 42.172Q177.544 42.82 177.544 43.72Q177.544 44.656 178.39 45.25Q179.236 45.844 180.712 46.204Q182.188 46.564 184.04199999999997 46.834Q185.896 47.104 187.858 47.428Q189.82 47.751999999999995 191.656 48.238Q193.492 48.724 194.968 49.55199999999999Q196.444 50.379999999999995 197.308 51.64Q198.172 52.9 198.172 54.736Q198.172 57.58 196.534 59.29Q194.896 61.0 191.998 61.756Q189.1 62.512 185.248 62.512Z" fill="#EBE5DA"/><path d="M231.5992 62.08V41.452H220.5112V37.348H247.3312V41.452H236.2432V62.08Z" fill="#EBE5DA"/><path d="M283.06239999999997 62.512Q278.52639999999997 62.512 275.55639999999994 61.108000000000004Q272.58639999999997 59.704 271.12839999999994 57.094Q269.6704 54.484 269.6704 50.956V37.348H274.3504V50.812Q274.3504 54.556 276.6004 56.572Q278.8504 58.588 283.06239999999997 58.588Q287.23839999999996 58.588 289.5064 56.572Q291.77439999999996 54.556 291.77439999999996 50.812V37.348H296.41839999999996V50.956Q296.41839999999996 54.484 294.96039999999994 57.094Q293.50239999999997 59.704 290.55039999999997 61.108000000000004Q287.59839999999997 62.512 283.06239999999997 62.512Z" fill="#EBE5DA"/><path d="M318.75759999999997 62.08V37.348H331.60959999999994Q336.14559999999994 37.348 339.3675999999999 38.769999999999996Q342.58959999999996 40.192 344.33559999999994 42.946Q346.0815999999999 45.7 346.0815999999999 49.732Q346.0815999999999 53.763999999999996 344.33559999999994 56.5Q342.58959999999996 59.236 339.3675999999999 60.658Q336.14559999999994 62.08 331.60959999999994 62.08ZM323.4015999999999 58.156H331.39359999999994Q333.51759999999996 58.156 335.31759999999997 57.688Q337.1175999999999 57.22 338.4495999999999 56.23Q339.7815999999999 55.239999999999995 340.53759999999994 53.709999999999994Q341.29359999999997 52.18 341.29359999999997 50.128V49.3Q341.29359999999997 47.248 340.53759999999994 45.736000000000004Q339.7815999999999 44.224000000000004 338.4495999999999 43.234Q337.1175999999999 42.244 335.31759999999997 41.757999999999996Q333.51759999999996 41.272 331.39359999999994 41.272H323.4015999999999Z" fill="#EBE5DA"/><path d="M368.4208 62.08V37.348H373.06479999999993V62.08Z" fill="#EBE5DA"/><path d="M411.136 62.512Q406.276 62.512 402.74800000000005 61.036Q399.22 59.559999999999995 397.312 56.69799999999999Q395.404 53.836 395.404 49.732Q395.404 45.556 397.312 42.73Q399.22 39.903999999999996 402.74800000000005 38.41Q406.276 36.916 411.136 36.916Q416.032 36.916 419.578 38.41Q423.124 39.903999999999996 425.014 42.73Q426.904 45.556 426.904 49.732Q426.904 53.836 425.014 56.69799999999999Q423.124 59.559999999999995 419.578 61.036Q416.032 62.512 411.136 62.512ZM411.172 58.588Q413.512 58.588 415.51 58.084Q417.50800000000004 57.58 419.002 56.536Q420.496 55.492 421.32399999999996 53.872Q422.152 52.251999999999995 422.152 50.092V49.263999999999996Q422.152 47.14 421.32399999999996 45.538Q420.496 43.936 419.002 42.891999999999996Q417.50800000000004 41.848 415.51 41.344Q413.512 40.84 411.172 40.84Q408.796 40.84 406.798 41.344Q404.8 41.848 403.30600000000004 42.891999999999996Q401.812 43.936 401.002 45.538Q400.192 47.14 400.192 49.263999999999996V50.092Q400.192 52.251999999999995 401.002 53.872Q401.812 55.492 403.30600000000004 56.536Q404.8 57.58 406.798 58.084Q408.796 58.588 411.172 58.588Z" fill="#EBE5DA"/></svg></a>
+<small class="m">(85) 99617-0249 · contato@studiovalp.com.br · @studiovalp · Fortaleza, CE</small>
+</div></footer>
+
+<script>
+{
+const WA='5585996170249';
+const K='#0B0A0B';
+const COLORS=[['Laranja Valp','#DD4814'],['Preto','#2a2827'],['Branco','#F7F5F0'],['Bege','#BCAD8B'],['Cinza','#8C8A87']];
+const S=(c,b)=>b.replaceAll('"C"','"'+c+'"');
+const ART={
+vaso:`<path d="M70 40h60l-6 22c16 14 22 40 18 70-3 22-14 34-42 34s-39-12-42-34c-4-30 2-56 18-70z" fill="C" stroke="${K}" stroke-width="3"/><path d="M84 66v96M100 64v102M116 66v96M70 80c-2 30-2 60 4 80M130 80c2 30 2 60-4 80" stroke="${K}" stroke-width="2" opacity=".35" fill="none"/>`,
+cache:`<g stroke="${K}" stroke-width="3"><path d="M22 110h46l-6 56H28z" fill="C"/><path d="M78 96h46l-6 70H84z" fill="C"/><path d="M134 116h44l-6 50h-32z" fill="C"/></g><g fill="#5E7D4A"><circle cx="45" cy="100" r="12"/><circle cx="101" cy="82" r="15"/><circle cx="156" cy="106" r="11"/></g>`,
+abajur:`<circle cx="100" cy="80" r="62" fill="#F4C46A" opacity=".25"/><path d="M52 92c0-36 22-58 48-58s48 22 48 58z" fill="C" stroke="${K}" stroke-width="3"/><path d="M62 70h76M58 82h84" stroke="${K}" stroke-width="2" opacity=".35"/><rect x="94" y="92" width="12" height="60" fill="${K}"/><ellipse cx="100" cy="160" rx="42" ry="10" fill="C" stroke="${K}" stroke-width="3"/>`,
+esferas:`<g stroke="${K}" stroke-width="3"><circle cx="52" cy="130" r="32" fill="C"/><circle cx="104" cy="112" r="40" fill="C"/><circle cx="158" cy="134" r="28" fill="C"/></g><g stroke="${K}" stroke-width="1.5" opacity=".3" fill="none"><path d="M24 122h56M24 138h56M68 98h72M66 116h76M66 132h76M132 126h52M132 142h52"/></g><path d="M104 96c6 8 6 14 0 20-6-6-6-12 0-20z" fill="#F4C46A"/>`,
+gamer:`<rect x="40" y="160" width="120" height="14" fill="C" stroke="${K}" stroke-width="3"/><rect x="92" y="62" width="16" height="100" fill="C" stroke="${K}" stroke-width="3"/><path d="M62 88c0-34 76-34 76 0" stroke="${K}" stroke-width="10" fill="none"/><rect x="52" y="84" width="18" height="30" rx="6" fill="${K}"/><rect x="130" y="84" width="18" height="30" rx="6" fill="${K}"/><g fill="${K}"><path d="M30 128h40c8 0 10 22 2 22l-8-6H36l-8 6c-8 0-6-22 2-22z"/><path d="M130 128h40c8 0 10 22 2 22l-8-6h-28l-8 6c-8 0-6-22 2-22z"/></g>`,
+fone:`<ellipse cx="100" cy="170" rx="46" ry="10" fill="C" stroke="${K}" stroke-width="3"/><rect x="92" y="60" width="16" height="110" fill="C" stroke="${K}" stroke-width="3"/><path d="M60 60c0-40 80-40 80 0" stroke="C" stroke-width="18" fill="none"/><path d="M60 60c0-40 80-40 80 0" stroke="${K}" stroke-width="3" fill="none"/><rect x="48" y="58" width="22" height="40" rx="8" fill="${K}"/><rect x="130" y="58" width="22" height="40" rx="8" fill="${K}"/>`,
+mesa:`<g stroke="${K}" stroke-width="3"><rect x="30" y="100" width="70" height="70" fill="C"/><rect x="100" y="120" width="70" height="50" fill="C"/></g><g stroke="${K}" stroke-width="4"><path d="M46 100V52M62 100V40M80 100V58"/></g><circle cx="46" cy="50" r="4" fill="#DD4814"/><rect x="118" y="60" width="38" height="68" rx="6" fill="${K}"/><rect x="124" y="68" width="26" height="46" fill="#3a3836"/>`,
+remoto:`<path d="M34 96h132v74H34z" fill="C" stroke="${K}" stroke-width="3"/><g fill="${K}"><rect x="46" y="44" width="20" height="74" rx="6"/><rect x="76" y="34" width="20" height="84" rx="6"/><rect x="106" y="50" width="20" height="68" rx="6"/><rect x="136" y="40" width="20" height="78" rx="6"/></g><g fill="#DD4814"><circle cx="56" cy="56" r="3"/><circle cx="86" cy="46" r="3"/><circle cx="116" cy="62" r="3"/><circle cx="146" cy="52" r="3"/></g>`,
+cabos:`<path d="M10 150c40-10 60-60 90-60s40 50 90 40M10 120c40 0 60-50 90-50s50 30 90 10" stroke="${K}" stroke-width="5" fill="none"/><g stroke="${K}" stroke-width="3"><rect x="40" y="92" width="34" height="50" rx="8" fill="C"/><rect x="88" y="74" width="34" height="50" rx="8" fill="C"/><rect x="136" y="96" width="34" height="50" rx="8" fill="C"/></g>`,
+dragao:`<ellipse cx="100" cy="170" rx="54" ry="8" fill="#000" opacity=".1"/><g stroke="${K}" stroke-width="3" fill="C"><circle cx="150" cy="140" r="9"/><circle cx="134" cy="148" r="11"/><circle cx="114" cy="150" r="13"/><circle cx="92" cy="146" r="15"/><circle cx="72" cy="134" r="15"/><circle cx="60" cy="114" r="14"/><path d="M42 72l30 18-6 22-28-4z"/><path d="M74 100l40-46 4 40z"/><path d="M84 112l46-30-10 38z"/></g><circle cx="52" cy="86" r="3.5" fill="${K}"/><path d="M40 70l-6-16 14 10M50 68l2-16 8 14" stroke="${K}" stroke-width="3" fill="none"/>`,
+polvo:`<circle cx="100" cy="76" r="44" fill="C" stroke="${K}" stroke-width="3"/><g stroke="C" stroke-width="12" fill="none" stroke-linecap="round"><path d="M66 108c-10 20-30 30-40 50M80 116c-4 20-16 36-20 56M100 120v56M120 116c4 20 16 36 20 56M134 108c10 20 30 30 40 50"/></g><g stroke="${K}" stroke-width="2" fill="none" opacity=".5"><path d="M66 108c-10 20-30 30-40 50M80 116c-4 20-16 36-20 56M100 120v56M120 116c4 20 16 36 20 56M134 108c10 20 30 30 40 50"/></g><circle cx="84" cy="74" r="6" fill="${K}"/><circle cx="116" cy="74" r="6" fill="${K}"/>`,
+estrela:`<path d="M100 26l20 48 52 4-40 34 13 51-45-28-45 28 13-51-40-34 52-4z" fill="C" stroke="${K}" stroke-width="3" stroke-linejoin="round"/><path d="M100 26v118M28 78l72 42 72-42M58 163l42-43 42 43" stroke="${K}" stroke-width="2" opacity=".3" fill="none"/>`,
+chaveiro:`<circle cx="60" cy="58" r="22" fill="none" stroke="#8C8A87" stroke-width="7"/><rect x="58" y="72" width="112" height="70" rx="16" fill="C" stroke="${K}" stroke-width="3" transform="rotate(-8 114 107)"/><text x="114" y="118" text-anchor="middle" font-family="Archivo,sans-serif" font-stretch="125%" font-weight="800" font-size="34" fill="${K}" transform="rotate(-8 114 107)">ANA</text>`,
+pet:`<path d="M48 82a18 18 0 1 1 26-22h52a18 18 0 1 1 26 22 18 18 0 1 1-26 22H74a18 18 0 1 1-26-22z" fill="C" stroke="${K}" stroke-width="3" transform="translate(0 20)"/><text x="100" y="110" text-anchor="middle" font-family="Archivo,sans-serif" font-stretch="125%" font-weight="800" font-size="26" fill="${K}">THOR</text><circle cx="100" cy="58" r="8" fill="none" stroke="#8C8A87" stroke-width="4"/>`,
+placa:`<path d="M24 150l26-62h100l26 62z" fill="C" stroke="${K}" stroke-width="3"/><path d="M24 150h152v14H24z" fill="${K}"/><text x="100" y="134" text-anchor="middle" font-family="Archivo,sans-serif" font-stretch="125%" font-weight="800" font-size="24" fill="${K}">FABIO</text>`,
+logo:`<circle cx="62" cy="54" r="20" fill="none" stroke="#8C8A87" stroke-width="7"/><rect x="62" y="64" width="96" height="96" rx="18" fill="#DD4814"/><g transform="translate(76 76) scale(.68)"><path d="M14.08,26.00 L10.00,16.00 L33.00,16.00 L36.86,26.00ZM85.92,26.00 L63.14,26.00 L67.00,16.00 L90.00,16.00Z" fill="#0B0A0B"/><path d="M19.39,39.00 L15.31,29.00 L38.02,29.00 L41.89,39.00ZM84.69,29.00 L80.61,39.00 L58.11,39.00 L61.98,29.00Z" fill="#0B0A0B"/><path d="M24.70,52.00 L20.62,42.00 L43.05,42.00 L46.91,52.00ZM79.38,42.00 L75.30,52.00 L53.09,52.00 L56.95,42.00Z" fill="#0B0A0B"/><path d="M30.01,65.00 L25.93,55.00 L48.07,55.00 L50.00,60.00 L50.00,65.00ZM74.07,55.00 L69.99,65.00 L50.00,65.00 L50.00,60.00 L51.93,55.00Z" fill="#0B0A0B"/><path d="M35.32,78.00 L31.24,68.00 L50.00,68.00 L50.00,78.00ZM68.76,68.00 L64.68,78.00 L50.00,78.00 L50.00,68.00Z" fill="#0B0A0B"/><path d="M36.55,81.00 L50.00,81.00 L50.00,87.00 L39.00,87.00ZM63.45,81.00 L61.00,87.00 L50.00,87.00 L50.00,81.00Z" fill="#0B0A0B"/></g>`,
+display:`<path d="M40 160l20-92h80l20 92z" fill="#EBE5DA" stroke="#BCAD8B" stroke-width="3"/><rect x="40" y="160" width="120" height="12" fill="#BCAD8B"/><g transform="translate(70 80) scale(.6)"><path d="M14.08,26.00 L10.00,16.00 L33.00,16.00 L36.86,26.00ZM85.92,26.00 L63.14,26.00 L67.00,16.00 L90.00,16.00Z" fill="#0B0A0B"/><path d="M19.39,39.00 L15.31,29.00 L38.02,29.00 L41.89,39.00ZM84.69,29.00 L80.61,39.00 L58.11,39.00 L61.98,29.00Z" fill="#0B0A0B"/><path d="M24.70,52.00 L20.62,42.00 L43.05,42.00 L46.91,52.00ZM79.38,42.00 L75.30,52.00 L53.09,52.00 L56.95,42.00Z" fill="#0B0A0B"/><path d="M30.01,65.00 L25.93,55.00 L48.07,55.00 L50.00,60.00 L50.00,65.00ZM74.07,55.00 L69.99,65.00 L50.00,65.00 L50.00,60.00 L51.93,55.00Z" fill="#0B0A0B"/><path d="M35.32,78.00 L31.24,68.00 L50.00,68.00 L50.00,78.00ZM68.76,68.00 L64.68,78.00 L50.00,78.00 L50.00,68.00Z" fill="#0B0A0B"/><path d="M36.55,81.00 L50.00,81.00 L50.00,87.00 L39.00,87.00ZM63.45,81.00 L61.00,87.00 L50.00,87.00 L50.00,81.00Z" fill="#0B0A0B"/></g>`
+};
+const P=[
+{id:'001',cat:'Decoração',art:'vaso',name:'Vaso canelado',desc:'Vaso de linhas verticais para flores secas ou plantas artificiais.',opts:[['Tamanho',[['P · 12 cm',29.9],['M · 18 cm',39.9],['G · 24 cm',54.9],['Kit 3 (P+M+G)',89.9]]]]},
+{id:'002',cat:'Decoração',art:'cache',name:'Kit 3 cachepots',desc:'Trio de cachepots minimalistas para suculentas e mini plantas.',price:39.9},
+{id:'003',cat:'Decoração',art:'abajur',name:'Abajur orgânico',desc:'Abajur de mesa com cúpula em camadas e LED USB de luz quente.',price:119.9},
+{id:'004',cat:'Decoração',art:'esferas',name:'Kit 3 luminárias esféricas',desc:'Três esferas vazadas com vela de LED. Luz suave para estante e mesa.',price:49.9},
+{id:'005',cat:'Setup',art:'gamer',name:'Suporte headset + 2 controles',desc:'Organiza fone e dois controles (PS5, PS4, Xbox) num só lugar.',price:69.9},
+{id:'006',cat:'Setup',art:'fone',name:'Suporte de headset',desc:'Suporte de mesa minimalista para fones grandes.',price:44.9},
+{id:'007',cat:'Setup',art:'mesa',name:'Organizador de mesa',desc:'Porta-canetas com apoio para celular. Mesa arrumada, celular à vista.',price:54.9},
+{id:'008',cat:'Casa',art:'remoto',name:'Porta-controles remotos',desc:'Suporte para 4 controles. Fim da caça ao controle no sofá.',price:29.9},
+{id:'009',cat:'Casa',art:'cabos',name:'Kit organizador de cabos',desc:'Presilhas para manter carregadores e cabos no lugar.',price:24.9},
+{id:'010',cat:'Brinquedos',art:'dragao',name:'Dragão articulado + ovo',desc:'Dragão que se mexe todo, guardado no próprio ovo. Presente certeiro.',price:79.9},
+{id:'011',cat:'Brinquedos',art:'polvo',name:'Bichinho articulado',desc:'Escolha o bicho. Sai inteiro da impressora, já articulado.',opts:[['Modelo',[['Polvo',29.9],['Tubarão',29.9],['Sapo',29.9],['Camaleão',29.9],['Kit 3 bichinhos',79.9]]]]},
+{id:'012',cat:'Brinquedos',art:'estrela',name:'Fidget sensorial',desc:'Estrela articulada para as mãos inquietas. Boa para foco e ansiedade.',price:34.9},
+{id:'013',cat:'Personalizados',art:'chaveiro',name:'Chaveiro com nome',desc:'Seu nome, inicial ou palavra em relevo.',opts:[['Quantidade',[['1 unidade',19.9],['Kit 5 (nomes iguais ou diferentes)',69.9]]]],pers:'Nome ou palavra'},
+{id:'014',cat:'Personalizados',art:'pet',name:'Plaquinha pet',desc:'Plaquinha de identificação com nome e telefone do tutor.',opts:[['Versão',[['Nome e telefone',29.9],['Com QR code',39.9]]]],pers:'Nome do pet e telefone'},
+{id:'015',cat:'Personalizados',art:'placa',name:'Placa de mesa com nome',desc:'Plaquinha para mesa de escritório, consultório ou recepção.',price:59.9,pers:'Nome e cargo'},
+{id:'016',cat:'Empresas',art:'logo',name:'Chaveiro com a sua marca',desc:'Lotes a partir de 30 unidades. Você aprova a amostra antes do lote.',biz:'a partir de R$ 5,90/un',noColor:1},
+{id:'017',cat:'Empresas',art:'display',name:'Display de mesa com logo',desc:'Peça de recepção, vitrine ou evento com o símbolo da sua empresa.',biz:'sob orçamento',noColor:1}
+];
+const brl=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const art=(a,c)=>`<svg viewBox="0 0 200 200" aria-hidden="true">${S(c,ART[a])}</svg>`;
+const state={};P.forEach(p=>state[p.id]={color:0,opt:0,pers:''});
+let cart=[];try{cart=JSON.parse(localStorage.getItem('valp-cart')||'[]')}catch(e){cart=[]}
+const save=()=>{try{localStorage.setItem('valp-cart',JSON.stringify(cart))}catch(e){}};
+const cats=['Tudo',...new Set(P.map(p=>p.cat))];let cur='Tudo';
+const fl=document.getElementById('filters'),grid=document.getElementById('grid');
+function renderFilters(){fl.innerHTML=cats.map(c=>`<button type="button" aria-pressed="${c===cur}" data-c="${c}">${c}</button>`).join('')}
+const priceOf=p=>p.opts?p.opts[0][1][state[p.id].opt][1]:p.price;
+function card(p){const s=state[p.id],col=p.noColor?'#DD4814':COLORS[s.color][1];
+ if(p.biz)return `<article class="p biz" id="p${p.id}"><div class="pic">${art(p.art,col)}<em class="m">Nº ${p.id}</em><span class="m">ilustração</span></div><div class="bd"><h3 class="d">${p.name}</h3><p>${p.desc}</p><div class="biznote m">${p.biz}</div><div class="row"><a class="btn o" href="https://wa.me/${WA}?text=${encodeURIComponent('Oi! Vim pela loja do Studio Valp e quero um orçamento de: '+p.name+' (Nº '+p.id+').')}">Pedir orçamento</a></div></div></article>`;
+ return `<article class="p" id="p${p.id}"><div class="pic">${art(p.art,col)}<em class="m">Nº ${p.id}</em><span class="m">ilustração</span></div><div class="bd"><h3 class="d">${p.name}</h3><p>${p.desc}</p>
+ ${p.opts?`<div class="opt"><label for="o${p.id}">${p.opts[0][0]}</label><select id="o${p.id}" data-o="${p.id}">${p.opts[0][1].map((o,i)=>`<option value="${i}"${i===s.opt?' selected':''}>${o[0]} · ${brl(o[1])}</option>`).join('')}</select></div>`:''}
+ <div class="opt"><label>Cor: <b>${COLORS[s.color][0]}</b></label><div class="sw" role="group" aria-label="Cor de ${p.name}">${COLORS.map((c,i)=>`<button type="button" style="background:${c[1]}" aria-label="${c[0]}" aria-pressed="${i===s.color}" data-s="${p.id}" data-i="${i}"></button>`).join('')}</div></div>
+ ${p.pers?`<div class="opt"><label for="t${p.id}">${p.pers}</label><input id="t${p.id}" data-t="${p.id}" maxlength="40" value="${esc(s.pers)}" placeholder="Digite aqui"></div>`:''}
+ <div class="row"><span class="price">${brl(priceOf(p))}</span><button type="button" class="btn k" data-add="${p.id}">Adicionar</button></div></div></article>`}
+function renderGrid(){grid.innerHTML=P.filter(p=>cur==='Tudo'||p.cat===cur).map(card).join('')}
+function rerender(id){const p=P.find(x=>x.id===id),el=document.getElementById('p'+id);const f=document.activeElement&&document.activeElement.id;el.outerHTML=card(p);if(f){const n=document.getElementById(f);if(n){n.focus();if(n.setSelectionRange){const l=n.value.length;n.setSelectionRange(l,l)}}}}
+const count=document.getElementById('count'),items=document.getElementById('items'),total=document.getElementById('total');
+function renderCart(){count.textContent=cart.reduce((a,i)=>a+i.q,0);
+ if(!cart.length){items.innerHTML='<div class="empty">Seu carrinho está vazio.<br>Escolha uma peça na loja.</div>'}
+ else items.innerHTML=cart.map((i,n)=>`<div class="it"><div class="th">${art(i.art,i.hex)}</div><div><h4>${esc(i.name)}</h4><small class="m">Nº ${i.id} · ${esc(i.var)}${i.pers?' · “'+esc(i.pers)+'”':''}</small><div class="qty"><button type="button" aria-label="Diminuir" data-m="${n}">−</button><span>${i.q}</span><button type="button" aria-label="Aumentar" data-p="${n}">+</button><button type="button" class="rm" data-r="${n}">remover</button></div></div><b class="m">${brl(i.price*i.q)}</b></div>`).join('');
+ total.textContent=brl(cart.reduce((a,i)=>a+i.price*i.q,0));save()}
+const toast=document.getElementById('toast');let tt;function say(t){toast.textContent=t;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),2200)}
+function add(id){const p=P.find(x=>x.id===id),s=state[id];
+ if(p.pers&&!s.pers.trim()){const n=document.getElementById('t'+id);if(n){n.focus();n.style.borderColor='#DD4814'}say('Escreva o texto da peça antes de adicionar.');return}
+ const v=(p.opts?p.opts[0][1][s.opt][0]+' · ':'')+COLORS[s.color][0];
+ const key=id+'|'+v+'|'+s.pers.trim();const ex=cart.find(i=>i.key===key);
+ if(ex)ex.q++;else cart.push({key,id,art:p.art,name:p.name,var:v,pers:s.pers.trim(),price:priceOf(p),hex:COLORS[s.color][1],q:1});
+ renderCart();say(p.name+' foi para o carrinho.')}
+fl.addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;cur=b.dataset.c;renderFilters();renderGrid()});
+grid.addEventListener('click',e=>{const sw=e.target.closest('[data-s]');if(sw){state[sw.dataset.s].color=+sw.dataset.i;rerender(sw.dataset.s);return}
+ const a=e.target.closest('[data-add]');if(a)add(a.dataset.add)});
+grid.addEventListener('change',e=>{const o=e.target.closest('[data-o]');if(o){state[o.dataset.o].opt=+o.value;rerender(o.dataset.o)}});
+grid.addEventListener('input',e=>{const t=e.target.closest('[data-t]');if(t){state[t.dataset.t].pers=t.value;t.style.borderColor=''}});
+items.addEventListener('click',e=>{const b=e.target;let n;
+ if((n=b.dataset.p)!==undefined)cart[+n].q++;else if((n=b.dataset.m)!==undefined){cart[+n].q--;if(!cart[+n].q)cart.splice(+n,1)}else if((n=b.dataset.r)!==undefined)cart.splice(+n,1);else return;renderCart()});
+const cartEl=document.getElementById('cart'),ov=document.getElementById('ov');
+const open=()=>{cartEl.classList.add('on');ov.classList.add('on');cartEl.setAttribute('aria-hidden','false');document.getElementById('close').focus()};
+const close=()=>{cartEl.classList.remove('on');ov.classList.remove('on');cartEl.setAttribute('aria-hidden','true');document.getElementById('open').focus()};
+document.getElementById('open').onclick=open;document.getElementById('close').onclick=close;ov.onclick=close;
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&cartEl.classList.contains('on'))close()});
+document.getElementById('form').addEventListener('submit',e=>{e.preventDefault();const err=document.getElementById('err');
+ const nome=document.getElementById('nome').value.trim();
+ if(!cart.length){err.textContent='Adicione ao menos uma peça.';return}
+ if(!nome){err.textContent='Diga seu nome para a gente te atender.';document.getElementById('nome').focus();return}
+ err.textContent='';
+ const lines=cart.map(i=>`• ${i.q}x ${i.name} (Nº ${i.id}) · ${i.var}${i.pers?' · texto: "'+i.pers+'"':''} · ${brl(i.price*i.q)}`);
+ const msg=`Olá, Studio Valp! Quero fazer um pedido pela loja:\n\n${lines.join('\n')}\n\nTotal das peças: ${total.textContent}\nNome: ${nome}\nReceber: ${document.getElementById('entrega').value}${document.getElementById('obs').value.trim()?'\nObs.: '+document.getElementById('obs').value.trim():''}\n\nPode confirmar prazo e entrega? Pago por Pix.`;
+ const a=document.createElement('a');a.href=`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();
+ say('Abrindo o WhatsApp com o seu pedido...')});
+renderFilters();renderGrid();renderCart();
+}
+</script>
+</body>
+</html>
