@@ -132,7 +132,8 @@ footer small{font-size:13px;color:var(--b)}
 <script>
 {
 /* ===== CONFIGURE AQUI ===== */
-const AG={nome:'Studio Valp',whatsapp:'5585996170249',email:'contato@studiovalp.com.br'}; // ex.: {nome:'Minha Agência',whatsapp:'5585999999999',email:'contato@minhaagencia.com.br'}
+const AG={nome:'Studio Valp',whatsapp:'5585996170249',email:'contato@studiovalp.com.br'};
+const ENDPOINT='https://script.google.com/macros/s/AKfycbzhFHY4Kysk7E2zvz8ZhmKQrKM5hG2JhLJ17P4PpQ_yOxt0KEKJkChSEUTOQ7u6dOoW5Q/exec'; // App da Web do Google (anamnese-email/Code.gs)
 /* ========================== */
 const KEY='studiovalp-anamnese-v1';
 const O=s=>s.split('|');
@@ -306,11 +307,10 @@ function review(){
  if(!ok)h+=`<div class="note warn"><b>Faltam respostas obrigatórias:</b> ${m.map(([s,f])=>esc(f.l)+' ('+esc(s.t)+')').join('; ')}.</div>`;
  for(const s of steps()){if(s.id==='revisar')continue;const a=fields(s).filter(f=>filled(D[f.id]));
   h+=`<section class="rev"><header><h3>${esc(s.t)}</h3><button type="button" data-go="${s.id}">Editar</button></header>${a.length?`<dl>${a.map(f=>`<dt>${esc(f.l)}</dt><dd>${esc(show(f,D[f.id]))}</dd>`).join('')}</dl>`:'<p class="empty">Nada respondido nesta etapa.</p>'}</section>`}
- const wa=`https://wa.me/${AG.whatsapp}?text=`;
  h+=`<div class="consent noprint" style="margin-top:20px">${ctl(F('aceite','many','Autorização',{o:['Autorizo o uso destas informações para elaborar a proposta do meu projeto, conforme a LGPD.']}))}</div>
- <div class="acts"><a class="btn pri" id="wa" href="${wa}" target="_blank" rel="noopener">Enviar pelo WhatsApp</a><button class="btn sec" type="button" id="cp">Copiar respostas</button><button class="btn sec" type="button" id="dl">Baixar arquivo</button><button class="btn sec" type="button" id="pr">Salvar em PDF</button></div>
+ <div class="acts"><button class="btn pri" type="button" id="env">Enviar respostas</button><button class="btn sec" type="button" id="cp">Copiar respostas</button><button class="btn sec" type="button" id="pr">Salvar uma cópia em PDF</button></div><input type="text" id="site" name="site_hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
  <p class="msg" id="msg" role="status"></p>
- <p class="saved noprint">${AG.whatsapp?'':'Se o WhatsApp abrir sem destinatário, escolha o contato da agência. '}Respostas muito longas vão resumidas no WhatsApp: anexe o arquivo ou o PDF para enviar tudo.</p>
+ <p class="saved noprint" id="pos">Ao enviar, suas respostas chegam direto para a equipe do Studio Valp e a gente te chama no WhatsApp.</p>
  <p class="noprint"><button class="btn sec" type="button" id="rst">Apagar respostas e começar de novo</button></p></div>`;
  return h;
 }
@@ -350,11 +350,27 @@ $('next').onclick=()=>{
 };
 function ready(){const m=$('msg');if(missing().length){m.className='msg e';m.textContent='Complete as respostas obrigatórias listadas acima antes de enviar.';return false}if(!filled(D.aceite)){m.className='msg e';m.textContent='Marque a autorização para enviar.';return false}m.className='msg';return true}
 form.addEventListener('click',async e=>{
- const b=e.target.closest('#wa,#cp,#dl,#pr,#rst');if(!b)return;const m=$('msg');
+ const b=e.target.closest('#env,#wa,#cp,#pr,#rst');if(!b)return;const m=$('msg');
  if(b.id==='rst'){if(!arm){arm=1;b.textContent='Toque de novo para apagar tudo';setTimeout(()=>{arm=0;if(b.isConnected)b.textContent='Apagar respostas e começar de novo'},4000);return}D={};arm=0;try{localStorage.removeItem(KEY)}catch(x){}go('inicio');return}
- if(!ready()){if(b.id==='wa')e.preventDefault();return}
+ if(b.id==='wa')return;
+ if(!ready())return;
  const t=text();
- if(b.id==='wa'){const short=t.length>3500?t.slice(0,3300)+'\n\n(continua no arquivo em anexo)':t;b.href=`https://wa.me/${AG.whatsapp}?text=${encodeURIComponent(short)}`;m.textContent='Abrindo o WhatsApp… confira a mensagem e toque em enviar.';return}
+ if(b.id==='env'){
+  if(b.disabled)return;b.disabled=true;b.textContent='Enviando…';m.className='msg';m.textContent='';
+  const secoes=steps().filter(x=>x.id!=='revisar').map(x=>({t:x.t,itens:fields(x).filter(f=>filled(D[f.id])).map(f=>[f.l,show(f,D[f.id])])})).filter(x=>x.itens.length);
+  const body=JSON.stringify({nome:D.nome||'',empresa:D.empresa||'',whats:D.whats||'',email:D.email||'',tipo:(D.tipo||[]).join(', '),verba:D.verba||'',secoes,site:$('site').value});
+  let ok=false;
+  try{const r=await fetch(ENDPOINT,{method:'POST',body});const j=await r.json();ok=!!j.ok}catch(x){}
+  if(ok){
+   b.textContent='Enviado ✓';
+   const wa=`https://wa.me/${AG.whatsapp}?text=${encodeURIComponent(`Oi! Acabei de enviar a anamnese do projeto${D.empresa?' da '+D.empresa:''} pelo site.`)}`;
+   m.textContent='Recebemos suas respostas! Em breve a gente te chama no WhatsApp.';
+   $('pos').innerHTML=`Quer adiantar a conversa? <a id="wa" href="${wa}" target="_blank" rel="noopener">Avise a gente no WhatsApp</a>.`;
+  }else{
+   b.disabled=false;b.textContent='Tentar de novo';m.className='msg e';
+   m.textContent='Não conseguimos enviar agora. Tente de novo em instantes ou toque em Copiar respostas e mande no WhatsApp (85) 99617-0249.';
+  }
+  return}
  if(b.id==='cp'){try{await navigator.clipboard.writeText(t);m.textContent='Respostas copiadas. Cole no WhatsApp ou no e-mail.'}catch(x){m.className='msg e';m.textContent='Não deu para copiar aqui. Use Baixar arquivo.'}return}
  if(b.id==='dl'){try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t.replace(/\*/g,'')],{type:'text/plain'}));a.download=`anamnese-${(D.empresa||'projeto').toLowerCase().replace(/[^a-z0-9]+/g,'-')}.txt`;document.body.appendChild(a);a.click();a.remove();m.textContent='Arquivo baixado. Se não apareceu, use Copiar respostas.'}catch(x){m.className='msg e';m.textContent='Não deu para baixar aqui. Use Copiar respostas.'}return}
  if(b.id==='pr'){try{window.print()}catch(x){m.className='msg e';m.textContent='Não deu para abrir a impressão aqui. Use Copiar respostas.'}}
