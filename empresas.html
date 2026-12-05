@@ -66,6 +66,17 @@ header nav{display:flex;align-items:center;justify-content:space-between;gap:16p
 .card .pr small{display:block;font:12px 'Space Mono',monospace;color:var(--mut);font-weight:400}
 .card button{font:700 14px Archivo,sans-serif;min-height:44px;padding:0 14px;border:2px solid var(--k);background:var(--k);color:var(--c);cursor:pointer}
 .card button[aria-pressed=true]{background:var(--o);border-color:var(--o);color:var(--k)}
+.tb{width:100%;border-collapse:collapse;margin-top:auto;font-size:14px;border-top:1px solid var(--line)}
+.tb caption{text-align:left;font:700 12px 'Space Mono',monospace;color:var(--od);padding:12px 0 6px;letter-spacing:.04em;text-transform:uppercase}
+.tb th,.tb td{padding:7px 4px;text-align:left;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums;white-space:nowrap}
+.tb thead th{font:11px 'Space Mono',monospace;color:var(--mut);font-weight:400}
+.tb tbody th{font-weight:800}
+.tb td:nth-child(3){font-weight:700}
+.tb em{font:700 11px 'Space Mono',monospace;font-style:normal;color:var(--od)}
+.tb td:last-child{text-align:right;padding-right:0}
+.tb tr.on{background:color-mix(in srgb,var(--o) 16%,transparent)}
+.card .tb button{min-height:36px;min-width:40px;padding:0;font-size:18px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .how{background:var(--k);color:var(--c);padding:clamp(44px,6vw,84px) 0}
 .how h2{font-size:clamp(30px,4.6vw,56px);margin-bottom:30px}
 .how ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;counter-reset:s}
@@ -110,7 +121,7 @@ footer small{font-size:13px;color:var(--b)}
 </div>
 <ul class="facts">
 <li>Amostra aprovada antes do lote<b>sempre</b></li>
-<li>Lotes pequenos, sem molde<b>a partir de 1 un</b></li>
+<li>Tabela de atacado: mais unidades, menor valor<b>até -25%</b></li>
 <li>Sua marca em até 4 cores na peça<b>multicor</b></li>
 <li>Desenho da peça com o seu logo<b>incluso</b></li>
 </ul>
@@ -129,7 +140,7 @@ footer small{font-size:13px;color:var(--b)}
 <section class="cat" id="catalogo"><div class="w">
 <div class="head"><h2 class="d">Catálogo</h2><div class="chips" id="chips" role="group" aria-label="Filtrar por linha"></div></div>
 <div class="grid" id="grid"></div>
-<p class="m" style="font-size:13px;color:var(--mut);margin-top:22px;max-width:80ch">Imagens: render 3D do arquivo da peça, com o V do Studio Valp no lugar do seu logo. Cores à sua escolha. Valores de referência por unidade no lote mínimo; o orçamento final depende de quantidade, cores e logo.</p>
+<p class="m" style="font-size:13px;color:var(--mut);margin-top:22px;max-width:80ch">Imagens: render 3D do arquivo da peça, com o V do Studio Valp no lugar do seu logo. Cores à sua escolha. Valores da tabela por pacote fechado, com o seu logo em até 2 cores. Acima de 100 unidades ou pedidos especiais: sob consulta.</p>
 </div></section>
 
 <section class="how"><div class="w">
@@ -145,7 +156,7 @@ footer small{font-size:13px;color:var(--b)}
 <section class="faq"><div class="w">
 <h2 class="d">Perguntas comuns</h2>
 <details><summary>O NFC funciona em iPhone e Android?</summary><p>Sim. iPhones a partir do XS e praticamente todo Android com NFC leem a etiqueta sem aplicativo. Para quem não tem NFC, o QR code na mesma peça resolve.</p></details>
-<details><summary>Qual é o pedido mínimo?</summary><p>Depende da peça: displays saem a partir de 1 unidade; brindes pequenos, a partir de 20 a 50. Está indicado em cada item.</p></details>
+<details><summary>Como funciona a tabela de atacado?</summary><p>Cada peça é vendida em pacotes fechados. Brindes: 20, 30, 50 ou 100 unidades. Peças de balcão (displays e cartão NFC): 5, 10, 20 ou 50. Quanto maior o pacote, menor o valor por unidade, com até 25% de desconto no maior.</p></details>
 <details><summary>Posso escolher as cores?</summary><p>Sim. Cada peça leva até 4 cores na mesma impressão. Escolhemos junto as mais próximas da sua marca.</p></details>
 <details><summary>Qual o material?</summary><p>PLA (plástico de base vegetal) na maioria das peças e PETG nas que precisam de mais resistência, como abridor, porta-copos e tag de mala.</p></details>
 <details><summary>Vocês criam uma peça que não está no catálogo?</summary><p>Sim. Se a ideia for imprimível, desenhamos do zero e mandamos a amostra.</p></details>
@@ -153,7 +164,7 @@ footer small{font-size:13px;color:var(--b)}
 
 <div class="bar" id="bar" role="region" aria-label="Seu orçamento"><div class="w">
 <div><b id="barn">0 itens</b> <span id="barl"></span></div>
-<a class="pill" id="send" href="#">Pedir orçamento no WhatsApp</a>
+<a class="pill" id="send" href="#">Fechar pedido no WhatsApp</a>
 </div></div>
 
 <footer><div class="stripes"></div><div class="w fw">
@@ -163,27 +174,31 @@ footer small{font-size:13px;color:var(--b)}
 
 <script>
 const P=[{"id": "B01", "l": "Linha Tap", "n": "Display Avalie no Google", "d": "Fica no balcão. O cliente encosta o celular ou lê o QR e já cai na tela de avaliação do seu negócio.", "u": "lojas, clínicas, salões, restaurantes", "min": 1, "p": 39.9, "novo": 1, "img": "biz_B01.jpg", "cap": "render 3D", "t": "90 x 136 x 3 mm"}, {"id": "B02", "l": "Linha Tap", "n": "Placa Wi-Fi", "d": "Conecta o cliente ao Wi-Fi sem ninguém soletrar senha: encostou, conectou.", "u": "recepções, cafés, coworkings, hospedagens", "min": 1, "p": 39.9, "novo": 1, "img": "biz_B02.jpg", "cap": "render 3D", "t": "90 x 136 x 3 mm"}, {"id": "B03", "l": "Linha Tap", "n": "Display Pix de balcão", "d": "O QR da sua chave Pix impresso na peça, com o seu logo. Não descola e não amassa como o papel.", "u": "caixas, feiras, delivery, autônomos", "min": 1, "p": 34.9, "novo": 1, "img": "biz_B03.jpg", "cap": "render 3D", "t": "90 x 136 x 3 mm"}, {"id": "B04", "l": "Linha Tap", "n": "Display Cardápio de mesa", "d": "Cardápio digital em cada mesa, por NFC ou QR. Trocou o cardápio? O link continua o mesmo.", "u": "restaurantes, bares, cafeterias", "min": 5, "p": 29.9, "novo": 1, "img": "biz_B04.jpg", "cap": "render 3D", "t": "90 x 136 x 3 mm"}, {"id": "B05", "l": "Linha Tap", "n": "Cartão de visita NFC", "d": "Um cartão para a vida toda: encosta no celular do cliente e salva seu contato, Instagram ou WhatsApp.", "u": "vendedores, corretores, médicos, diretoria", "min": 5, "p": 19.9, "novo": 1, "img": "biz_B05.jpg", "cap": "render 3D", "t": "86 x 54 x 2 mm"}, {"id": "B06", "l": "Linha Tap", "n": "Chaveiro NFC", "d": "Chaveiro com o seu logo que abre um link ao encostar: catálogo, cupom, site ou contato.", "u": "brinde de evento, pós-venda, fidelidade", "min": 20, "p": 12.9, "novo": 1, "img": "biz_B06.jpg", "cap": "render 3D", "t": "40 x 49 x 3 mm"}, {"id": "B07", "l": "Mesa e escritório", "n": "Suporte de celular", "d": "Deixa o celular em pé na mesa, com o seu logo sempre à vista de quem usa.", "u": "brinde para clientes, kit de boas-vindas", "min": 10, "p": 24.9, "novo": 0, "img": "biz_B07.jpg", "cap": "render 3D", "t": "78 x 82 x 55 mm"}, {"id": "B09", "l": "Mesa e escritório", "n": "Organizador de cabos", "d": "Segura 5 cabos na borda da mesa. Sua marca na frente, todos os dias.", "u": "empresas de tecnologia, escritórios, coworkings", "min": 20, "p": 14.9, "novo": 1, "img": "biz_B09.jpg", "cap": "render 3D", "t": "100 x 23 x 21 mm"}, {"id": "B13", "l": "Mesa e escritório", "n": "Porta-cartões de mesa", "d": "Porta-cartões de visita com o seu logo em relevo na frente.", "u": "recepções, consultórios, balcões", "min": 10, "p": 19.9, "novo": 0, "img": "biz_B13.jpg", "cap": "render 3D", "t": "98 x 37 x 44 mm"}, {"id": "017", "l": "Mesa e escritório", "n": "Display de mesa com logo", "d": "O símbolo da sua empresa em 3D para recepção, vitrine ou evento.", "u": "recepção, vitrine, estande", "min": 1, "p": 0, "novo": 0, "img": "valp_017.jpg", "cap": "imagem ilustrativa", "t": "100 x 52 x 90 mm"}, {"id": "B08", "l": "Eventos e brindes", "n": "Abridor de garrafa", "d": "Abridor resistente com o seu logo. Brinde que fica na gaveta da cozinha por anos.", "u": "bares, cervejarias, distribuidoras, confraternizações", "min": 20, "p": 12.9, "novo": 0, "img": "biz_B08.jpg", "cap": "render 3D", "t": "125 x 40 x 7 mm"}, {"id": "B11", "l": "Eventos e brindes", "n": "Porta-copos", "d": "Porta-copos com o logo embutido em duas cores, liso por cima.", "u": "bares, cafeterias, escritórios, kits", "min": 20, "p": 9.9, "novo": 0, "img": "biz_B11.jpg", "cap": "render 3D", "t": "92 x 92 x 4 mm"}, {"id": "B12", "l": "Eventos e brindes", "n": "Ímã de geladeira", "d": "Seu logo e telefone na geladeira do cliente: o lembrete mais barato que existe.", "u": "delivery, gás e água, farmácias, pet shops", "min": 30, "p": 5.9, "novo": 0, "img": "biz_B12.jpg", "cap": "render 3D", "t": "48 x 48 x 4 mm"}, {"id": "B14", "l": "Eventos e brindes", "n": "Tag de mala", "d": "Identificador de mala com a sua marca. Viaja com o cliente.", "u": "agências de viagem, eventos corporativos, hotéis", "min": 20, "p": 9.9, "novo": 0, "img": "biz_B14.jpg", "cap": "render 3D", "t": "105 x 62 x 3 mm"}, {"id": "B10", "l": "Eventos e brindes", "n": "Fecha-pacote", "d": "Clipe que fecha saco de café, pão ou ração. Útil na cozinha, com a sua marca.", "u": "cafeterias, padarias, pet shops, mercados", "min": 50, "p": 4.9, "novo": 1, "img": "biz_B10.jpg", "cap": "render 3D", "t": "130 x 10 x 12 mm"}, {"id": "B15", "l": "Eventos e brindes", "n": "Marcador de página", "d": "Marcador fininho com lingueta que prende na página e o seu logo.", "u": "escolas, livrarias, cursos, editoras", "min": 50, "p": 3.9, "novo": 0, "img": "biz_B15.jpg", "cap": "render 3D", "t": "30 x 112 x 1 mm"}, {"id": "016", "l": "Eventos e brindes", "n": "Chaveiro com logo", "d": "O clássico, em 3D e em até 4 cores, com o desenho exato da sua marca.", "u": "qualquer empresa, eventos, inaugurações", "min": 30, "p": 5.9, "novo": 0, "img": "valp_016.jpg", "cap": "imagem ilustrativa", "t": "40 x 40 x 5 mm"}];
+const TAP=['B01','B02','B03','B04','B05'];           // peças de balcão: pacotes menores
+const DESC=[1,.93,.85,.75];                            // quanto maior o pacote, menor o valor por unidade
+const tiers=p=>(TAP.includes(p.id)?[5,10,20,50]:[20,30,50,100]).map((q,i)=>{const u=Math.round(p.p*DESC[i]*10)/10;return{q,u,t:u*q,off:Math.round((1-DESC[i])*100)}});
 const LIN=['Todos',...new Set(P.map(p=>p.l))];
-let f='Todos';const sel=new Set();
-const brl=v=>'R$ '+v.toFixed(2).replace('.',',');
+let f='Todos';const sel=new Map();                     // id -> índice do pacote
+const brl=v=>'R$ '+v.toFixed(2).replace('.',',').replace(/\B(?=(\d{3})+(?!\d))/g,'.');
 const chips=document.getElementById('chips'),grid=document.getElementById('grid');
 function draw(){
   chips.innerHTML=LIN.map(l=>`<button type="button" aria-pressed="${l===f}" data-l="${l}">${l}</button>`).join('');
-  grid.innerHTML=P.filter(p=>f==='Todos'||p.l===f).map(p=>`<article class="card">
+  grid.innerHTML=P.filter(p=>f==='Todos'||p.l===f).map(p=>{const T=p.p?tiers(p):null,s=sel.get(p.id);return `<article class="card">
 <div class="pic"><img src="img/${p.img}" alt="${p.n} com logo de exemplo" loading="lazy" width="800" height="800">${p.novo?'<span class="new">NOVIDADE</span>':''}<span class="cap">${p.cap}</span></div>
 <div class="bd"><span class="id">${p.id} · ${p.l}</span><h3>${p.n}</h3><p>${p.d}</p>
-<dl><dt>ideal p/</dt><dd>${p.u}</dd><dt>tamanho</dt><dd>${p.t}</dd><dt>mínimo</dt><dd>${p.min} un</dd></dl>
-<div class="ft"><div class="pr">${p.p?'a partir de '+brl(p.p):'sob orçamento'}<small>${p.p?'por unidade':'peça sob medida'}</small></div>
-<button type="button" data-id="${p.id}" aria-pressed="${sel.has(p.id)}">${sel.has(p.id)?'Adicionado ✓':'Quero este'}</button></div></div></article>`).join('');
-  const n=sel.size,bar=document.getElementById('bar');
+<dl><dt>ideal p/</dt><dd>${p.u}</dd><dt>tamanho</dt><dd>${p.t}</dd></dl>
+${T?`<table class="tb"><caption>Tabela de atacado</caption><thead><tr><th scope="col">Pacote</th><th scope="col">Por unidade</th><th scope="col">Total</th><th scope="col"><span class="sr">Escolher</span></th></tr></thead><tbody>${T.map((x,i)=>`<tr class="${s===i?'on':''}"><th scope="row">${x.q} un</th><td>${brl(x.u)}${x.off?` <em>-${x.off}%</em>`:''}</td><td>${brl(x.t)}</td><td><button type="button" data-id="${p.id}" data-i="${i}" aria-pressed="${s===i}" aria-label="${s===i?'Remover':'Escolher'} pacote de ${x.q} unidades de ${p.n}">${s===i?'✓':'+'}</button></td></tr>`).join('')}</tbody></table>`
+:`<div class="ft"><div class="pr">sob orçamento<small>peça sob medida</small></div><button type="button" class="big" data-id="${p.id}" data-i="0" aria-pressed="${s===0}">${s===0?'Adicionado ✓':'Quero este'}</button></div>`}
+</div></article>`}).join('');
+  const its=P.filter(p=>sel.has(p.id)).map(p=>{const x=p.p?tiers(p)[sel.get(p.id)]:null;return{p,x}});
+  const n=its.length,tot=its.reduce((a,i)=>a+(i.x?i.x.t:0),0),bar=document.getElementById('bar');
   bar.classList.toggle('on',n>0);
-  document.getElementById('barn').textContent=n+(n===1?' item':' itens');
-  const names=P.filter(p=>sel.has(p.id)).map(p=>p.n);
-  document.getElementById('barl').textContent=names.slice(0,3).join(', ')+(names.length>3?' e mais '+(names.length-3):'');
-  document.getElementById('send').href='https://wa.me/5585996170249?text='+encodeURIComponent('Oi! Vi o catálogo Studio Valp for Business e queria um orçamento de:\n'+P.filter(p=>sel.has(p.id)).map(p=>'• '+p.id+' '+p.n).join('\n')+'\n\nEmpresa: \nQuantidade aproximada: ');
+  document.getElementById('barn').textContent=n+(n===1?' pacote':' pacotes')+(tot?' · '+brl(tot):'');
+  document.getElementById('barl').textContent=its.slice(0,3).map(i=>(i.x?i.x.q+'× ':'')+i.p.n).join(', ')+(n>3?' e mais '+(n-3):'');
+  document.getElementById('send').href='https://wa.me/5585996170249?text='+encodeURIComponent('Oi! Vi o catálogo Studio Valp for Business e queria fechar um pedido:\n'+its.map(i=>'• '+i.p.id+' '+i.p.n+(i.x?` · pacote ${i.x.q} un · ${brl(i.x.u)}/un · ${brl(i.x.t)}`:' · sob orçamento')).join('\n')+(tot?'\n\nTotal estimado: '+brl(tot):'')+'\n\nEmpresa: ');
 }
 chips.addEventListener('click',e=>{const b=e.target.closest('button');if(b){f=b.dataset.l;draw()}});
-grid.addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(b){const i=b.dataset.id;sel.has(i)?sel.delete(i):sel.add(i);draw()}});
+grid.addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(b){const id=b.dataset.id,i=+b.dataset.i;sel.get(id)===i?sel.delete(id):sel.set(id,i);draw()}});
 draw();
 </script>
 </body>
