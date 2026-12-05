@@ -51,6 +51,7 @@ header nav{display:flex;align-items:center;justify-content:space-between;gap:16p
 .chips button[aria-pressed=true]{background:var(--k);color:var(--c)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:22px}
 .card{background:var(--c2);border:1px solid var(--line);display:flex;flex-direction:column}
+.card{scroll-margin-top:90px}.card.hit{outline:3px solid var(--o);outline-offset:2px}
 .card .pic{position:relative;aspect-ratio:1;background:#ECE7DE;overflow:hidden}
 .card img{display:block;width:100%;height:100%;object-fit:cover}
 .card .new{position:absolute;left:0;top:14px;background:var(--o);color:var(--k);font:700 11px 'Space Mono',monospace;padding:5px 9px;letter-spacing:.06em}
@@ -184,7 +185,7 @@ const brl=v=>'R$ '+v.toFixed(2).replace('.',',').replace(/\B(?=(\d{3})+(?!\d))/g
 const chips=document.getElementById('chips'),grid=document.getElementById('grid');
 function draw(){
   chips.innerHTML=LIN.map(l=>`<button type="button" aria-pressed="${l===f}" data-l="${l}">${l}</button>`).join('');
-  grid.innerHTML=P.filter(p=>f==='Todos'||p.l===f).map(p=>{const T=p.p?tiers(p):null,s=sel.get(p.id);return `<article class="card">
+  grid.innerHTML=P.filter(p=>f==='Todos'||p.l===f).map(p=>{const T=p.p?tiers(p):null,s=sel.get(p.id);return `<article class="card" id="${p.id}">
 <div class="pic"><img src="img/${p.img}" alt="${p.n} com logo de exemplo" loading="lazy" width="800" height="800">${p.pm?'<span class="new pm">PREMIUM</span>':p.novo?'<span class="new">NOVIDADE</span>':''}<span class="cap">${p.cap}</span></div>
 <div class="bd"><span class="id">${p.id} · ${p.l}</span><h3>${p.n}</h3><p>${p.d}</p>
 <dl><dt>ideal p/</dt><dd>${p.u}</dd><dt>tamanho</dt><dd>${p.t}</dd></dl>
@@ -201,6 +202,7 @@ ${T?`<table class="tb"><caption>Tabela de atacado</caption><thead><tr><th scope=
 chips.addEventListener('click',e=>{const b=e.target.closest('button');if(b){f=b.dataset.l;draw()}});
 grid.addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(b){const id=b.dataset.id,i=+b.dataset.i;sel.get(id)===i?sel.delete(id):sel.set(id,i);draw()}});
 draw();
+if(location.hash){const el=document.getElementById(location.hash.slice(1));if(el){el.scrollIntoView({block:'center'});el.classList.add('hit')}}
 </script>
 </body>
 </html>
