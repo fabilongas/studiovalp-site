@@ -82,6 +82,9 @@ td{padding:9px 10px;border-bottom:1px solid var(--linha);vertical-align:top}
 td.r,th.r{text-align:right;font-family:'Space Mono',monospace;font-weight:700;white-space:nowrap}
 .st{font-family:'Space Mono',monospace;font-weight:700;font-size:12px;white-space:nowrap}
 .st.wait{color:var(--laranja)}
+.grp{font-family:'Space Mono',monospace;font-weight:700;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--preto);margin:18px 0 8px}
+.linhas{margin-top:14px;overflow-x:auto}
+.linhas tr.tot td{font-weight:800;border-top:2px solid var(--preto);border-bottom:0}
 .foot{font-family:'Space Mono',monospace;font-size:11px;color:var(--txt2);text-align:center;margin-top:28px}
 </style>
 </head>
@@ -108,23 +111,40 @@ td.r,th.r{text-align:right;font-family:'Space Mono',monospace;font-weight:700;wh
   <div class="wrap">
     <section class="kpis" id="kpis"></section>
 
-    <section class="card sec">
-      <h2 class="h2">Calculadora de preço</h2>
-      <p class="hint">Preencha com o que o Slicer mostra. Criação/modelagem (pela hora de criação, podendo dividir entre várias peças), seu trabalho (preparar, fatiar, tirar suporte, atender) e o acabamento entram no custo. O preço sugerido paga o seu tempo e cobra a produção × 3, nunca abaixo de R$ 10 por hora de impressão.</p>
+    <section class="card sec" id="calculadora">
+      <h2 class="h2">Custo por peça e preço</h2>
+      <p class="hint">Use os números da plate do Slicer e diga quantas peças saem nela: a calculadora divide tudo por peça. Tudo o que você gasta (material, máquina, seu tempo, criação, embalagem, taxa e imposto) entra no custo.</p>
+      <h3 class="grp">1 · Produção (da plate do Slicer)</h3>
       <div class="calc">
-        <label>Filamento (gramas)<input type="number" inputmode="decimal" min="0" value="120" data-c="g"></label>
-        <label>Impressão (horas)<input type="number" inputmode="decimal" min="0" step="0.1" value="12" data-c="h"></label>
+        <label>Filamento da plate (g)<input type="number" inputmode="decimal" min="0" value="120" data-c="g"></label>
+        <label>Tempo da plate (h)<input type="number" inputmode="decimal" min="0" step="0.1" value="12" data-c="h"></label>
+        <label>Peças na plate<input type="number" inputmode="decimal" min="1" value="1" data-c="pp"></label>
         <label>Filamento (R$/kg)<input type="number" inputmode="decimal" min="0" value="100" data-c="kg"></label>
-        <label>Modelagem / criação (horas)<input type="number" inputmode="decimal" min="0" step="0.5" value="0" data-c="cr"></label>
+        <label>Máquina (R$/hora)<input type="number" inputmode="decimal" min="0" step="0.1" value="1.6" data-c="mq"></label>
+        <label>Margem de falha (%)<input type="number" inputmode="decimal" min="0" value="10" data-c="fa"></label>
+      </div>
+      <h3 class="grp">2 · Seu tempo (por peça)</h3>
+      <div class="calc">
+        <label>Trabalho por peça (h)<input type="number" inputmode="decimal" min="0" step="0.05" value="0.25" data-c="tb"></label>
+        <label>Acabamento por peça (h)<input type="number" inputmode="decimal" min="0" step="0.05" value="0" data-c="ac"></label>
+        <label>Sua hora (R$)<input type="number" inputmode="decimal" min="0" value="25" data-c="vh"></label>
+      </div>
+      <h3 class="grp">3 · Criação (dividida pelas vendas)</h3>
+      <div class="calc">
+        <label>Modelagem / criação (h)<input type="number" inputmode="decimal" min="0" step="0.5" value="0" data-c="cr"></label>
         <label>Hora de criação (R$)<input type="number" inputmode="decimal" min="0" value="50" data-c="vc"></label>
-        <label>Dividir criação por (peças)<input type="number" inputmode="decimal" min="1" value="1" data-c="np"></label>
-        <label>Seu trabalho (horas)<input type="number" inputmode="decimal" min="0" step="0.25" value="0.5" data-c="tb"></label>
-        <label>Acabamento (horas)<input type="number" inputmode="decimal" min="0" step="0.25" value="0" data-c="ac"></label>
-        <label>Seu tempo (R$/hora)<input type="number" inputmode="decimal" min="0" value="25" data-c="vh"></label>
+        <label>Peças que vai vender<input type="number" inputmode="decimal" min="1" value="50" data-c="np"></label>
+      </div>
+      <h3 class="grp">4 · Venda</h3>
+      <div class="calc">
+        <label>Embalagem por peça (R$)<input type="number" inputmode="decimal" min="0" step="0.1" value="0" data-c="em"></label>
+        <label>Taxa do canal (%)<input type="number" inputmode="decimal" min="0" value="0" data-c="tx"></label>
+        <label>Imposto (%)<input type="number" inputmode="decimal" min="0" value="0" data-c="im"></label>
         <label>Vai cobrar (R$)<input type="number" inputmode="decimal" min="0" value="30" data-c="cob"></label>
       </div>
       <div class="res" id="res"></div>
-      <p class="hint" style="margin:12px 0 0">Custo total = filamento + R$ 1,60 por hora de máquina + 10% de margem de falha + (seu trabalho + acabamento) × valor da sua hora + criação × hora de criação ÷ peças.</p>
+      <div class="linhas" id="linhas"></div>
+      <p class="hint" style="margin:12px 0 0">Preço sugerido = custo por peça + lucro (produção × 2, nunca menos que R$ 10 por hora de impressão da peça), já somando taxa e imposto por cima. Mercado Livre costuma cobrar 12–19% + tarifa fixa; confira no anúncio.</p>
     </section>
 
     <section class="grid2 sec">
@@ -146,7 +166,7 @@ td.r,th.r{text-align:right;font-family:'Space Mono',monospace;font-weight:700;wh
 </main>
 
 <script>
-const P = {"salt":"U6Ytx1Vyiauy2LMwJr96lg==","iv":"tviCI/k5rGDmQesK","iter":600000,"ct":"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"};
+const P = {"salt":"+HT15VqapESv+GLh1pcCsQ==","iv":"LhPYJax6vtnx4MhJ","iter":600000,"ct":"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"};
 const b64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
 const KEY = 'sv-painel-k';
 async function chave(senha) {
@@ -204,16 +224,27 @@ function render(D) {
 }
 function calc() {
   const v = {}; document.querySelectorAll('[data-c]').forEach((i) => v[i.dataset.c] = +String(i.value).replace(',', '.') || 0);
-  const prod = (v.g * v.kg / 1000 + v.h * 1.6) * 1.1;          // filamento + máquina + 10% falha
-  const trab = (v.tb + v.ac) * v.vh;                            // seu tempo (preparo/atendimento) + acabamento
-  const cria = v.cr * v.vc / Math.max(1, v.np);                // modelagem/criação, dividida pelas peças
-  const custo = prod + trab + cria, minimo = Math.max(prod * 3, v.h * 10), preco = minimo + trab + cria;
+  const pp = Math.max(1, v.pp), hp = v.h / pp, gp = v.g / pp;
+  const fil = gp * v.kg / 1000, maq = hp * v.mq, falha = (fil + maq) * v.fa / 100, prod = fil + maq + falha;
+  const tempo = (v.tb + v.ac) * v.vh, cria = v.cr * v.vc / Math.max(1, v.np), emb = v.em;
+  const pct = (v.tx + v.im) / 100;
+  const base = prod + tempo + cria + emb;                        // custo antes da taxa/imposto
+  const lucroAlvo = Math.max(prod * 2, hp * 10 - prod, 0);
+  const preco = pct < 0.95 ? (base + lucroAlvo) / (1 - pct) : NaN;
+  const custo = base + preco * pct;                              // custo por peça vendido pelo preço sugerido
   const k = (t, val, s, cls, cor) => { const c = el('div', 'card' + (cls ? ' ' + cls : '')); const n = el('div', 'num', val); if (cor) n.style.color = cor; c.append(el('h3', '', t), n, el('div', 'sub', s)); return c; };
-  const out = [k('Custo total', brl(custo), `Produção ${brl(prod)} (filamento ${brl(v.g * v.kg / 1000)} + máquina ${brl(v.h * 1.6)} + 10% falha) + seu tempo ${brl(trab)} (${(v.tb + v.ac).toLocaleString('pt-BR')} h)` + (cria ? ` + criação ${brl(cria)}${v.np > 1 ? ' por peça' : ''}` : '')),
-    k('Preço sugerido', brl(preco), (cria ? `Criação ${brl(cria)} + ` : '') + `seu tempo ${brl(trab)} + produção com margem ${brl(minimo)} (maior entre produção × 3 e R$ 10/h de impressão)`, 'dark')];
-  if (v.cob > 0) { const r = v.cob - custo;
-    out.push(k(r >= 0 ? 'Lucro com esse preço' : 'Prejuízo com esse preço', (r < 0 ? '−' : '') + brl(Math.abs(r)), v.cob < preco ? `${brl(preco - v.cob)} abaixo do sugerido` : 'No preço sugerido ou acima', '', r < 0 ? '#DD4814' : '')); }
+  const out = [k('Custo por peça', brl(custo), `Tudo incluído, vendendo pelo preço sugerido`),
+    k('Preço sugerido', brl(preco), `Lucro de ${brl(lucroAlvo)} por peça`, 'dark')];
+  if (v.cob > 0) { const r = v.cob * (1 - pct) - base;
+    out.push(k(r >= 0 ? 'Lucro com esse preço' : 'Prejuízo com esse preço', (r < 0 ? '−' : '') + brl(Math.abs(r)), `Cobrando ${brl(v.cob)}: taxa+imposto ${brl(v.cob * pct)}`, '', r < 0 ? '#DD4814' : '')); }
   document.getElementById('res').replaceChildren(...out);
+  const L = [['Filamento', `${gp.toLocaleString('pt-BR', {maximumFractionDigits: 1})} g`, fil], ['Máquina', `${hp.toLocaleString('pt-BR', {maximumFractionDigits: 2})} h`, maq],
+    ['Margem de falha', `${v.fa}%`, falha], ['Seu trabalho + acabamento', `${(v.tb + v.ac).toLocaleString('pt-BR')} h`, tempo],
+    ['Criação', v.cr ? `÷ ${v.np} peças` : '—', cria], ['Embalagem', '', emb], ['Taxa + imposto', `${(pct * 100).toLocaleString('pt-BR')}% do preço`, preco * pct]];
+  const tb = el('table'); const hd = el('tr'); hd.append(el('th', '', 'Custo por peça'), el('th', '', ''), el('th', 'r', 'R$')); tb.append(hd);
+  L.forEach(([a, b, c]) => { const tr = el('tr'); tr.append(el('td', '', a), el('td', 'mono', b), el('td', 'r', brl(c))); tb.append(tr); });
+  const tt = el('tr', 'tot'); tt.append(el('td', '', 'Total'), el('td', '', ''), el('td', 'r', brl(custo))); tb.append(tt);
+  document.getElementById('linhas').replaceChildren(tb);
 }
 document.querySelectorAll('[data-c]').forEach((i) => i.addEventListener('input', calc));
 
