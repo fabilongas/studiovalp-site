@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>Painel financeiro · Studio Valp</title>
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:'Archivo X';src:url('assets/ArchivoExpanded-ExtraBold.ttf') format('truetype');font-weight:800;font-display:swap}
+@font-face{font-family:'Archivo X';src:url('assets/ArchivoExpanded-Medium.ttf') format('truetype');font-weight:500;font-display:swap}
+@font-face{font-family:'Space Mono';src:url('assets/SpaceMono-Regular.ttf') format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:'Space Mono';src:url('assets/SpaceMono-Bold.ttf') format('truetype');font-weight:700;font-display:swap}
+:root{--laranja:#DD4814;--creme:#EBE5DA;--bege:#BCAD8B;--preto:#0B0A0B;--papel:#F7F3EC;--txt2:#5B5243;--linha:#DCD3C2}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--creme);color:var(--preto);font-family:'Archivo X',system-ui,sans-serif;font-weight:500;-webkit-font-smoothing:antialiased}
+.mono{font-family:'Space Mono',ui-monospace,monospace}
+/* login */
+#login{min-height:100vh;min-height:100dvh;display:grid;place-items:center;background:var(--preto);padding:24px}
+.lg-box{width:100%;max-width:380px;color:var(--creme)}
+.lg-box img{height:52px;display:block;margin:0 0 36px -6px}
+.lg-box h1{font-weight:800;text-transform:uppercase;font-size:30px;line-height:1.05;margin:0 0 8px}
+.lg-box p{font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--bege);margin:0 0 28px}
+.lg-box label{font-family:'Space Mono',monospace;font-size:12px;color:var(--bege);display:block;margin-bottom:6px}
+.lg-box input[type=password]{width:100%;font:700 18px 'Space Mono',monospace;padding:14px;border-radius:12px;border:1.5px solid #3a3530;background:#16141a;color:#fff}
+.lg-box input[type=password]:focus{outline:2px solid var(--laranja);outline-offset:1px}
+.lg-row{display:flex;align-items:center;gap:8px;margin:14px 0 22px;font-family:'Space Mono',monospace;font-size:12px;color:#CFC6B5}
+.lg-row input{width:18px;height:18px;accent-color:var(--laranja)}
+.btn{font:800 14px 'Archivo X',sans-serif;letter-spacing:.08em;text-transform:uppercase;border:0;border-radius:12px;padding:15px 18px;background:var(--laranja);color:#fff;cursor:pointer;width:100%}
+.btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
+#erro{font-family:'Space Mono',monospace;font-size:13px;color:#FFB59A;min-height:20px;margin-top:12px}
+/* painel */
+#app{display:none;max-width:1180px;margin:0 auto;padding:0 0 40px}
+.hero{background:var(--preto);color:var(--creme);padding:clamp(22px,4vw,44px) clamp(16px,4vw,40px) clamp(24px,4vw,40px);position:relative}
+.hero::after{content:"";position:absolute;left:0;bottom:0;width:clamp(70px,12vw,130px);height:6px;background:var(--laranja)}
+.hero-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.hero img{height:clamp(40px,6vw,56px);display:block;margin:0 0 clamp(18px,3vw,30px) -6px}
+.sair{font:700 12px 'Space Mono',monospace;color:var(--bege);background:none;border:1px solid #3a3530;border-radius:10px;padding:8px 12px;cursor:pointer}
+.kicker{font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--bege);margin:0 0 6px}
+.hero h1{font-weight:800;text-transform:uppercase;font-size:clamp(28px,4.6vw,48px);line-height:1.02;margin:0}
+.lead{color:#CFC6B5;margin:16px 0 0;font-size:15px;line-height:1.6;max-width:48em}
+.lead b{color:#fff;font-family:'Space Mono',monospace}
+.wrap{padding:0 clamp(12px,3vw,32px)}
+.sec{margin-top:clamp(16px,2.5vw,26px)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:12px;margin-top:clamp(16px,2.5vw,26px)}
+.card{background:var(--papel);border-radius:16px;padding:clamp(14px,2vw,22px);min-width:0}
+.card h3{font-family:'Space Mono',monospace;font-weight:700;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--txt2);margin:0 0 8px}
+.kpis .num{font-size:clamp(18px,1.75vw,23px)}
+.num{font-weight:800;font-size:clamp(20px,2.4vw,27px);white-space:nowrap;font-variant-numeric:tabular-nums}
+.sub{font-family:'Space Mono',monospace;font-size:11px;color:var(--txt2);margin-top:6px;line-height:1.45}
+.card.dark{background:var(--preto)}
+.card.dark h3,.card.dark .sub{color:var(--bege)}
+.card.dark .num{color:var(--creme)}
+.h2{font-weight:800;font-size:15px;letter-spacing:.06em;text-transform:uppercase;display:flex;align-items:center;gap:10px;margin:0 0 14px}
+.h2::before{content:"";width:12px;height:12px;background:var(--laranja);flex:none}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:12px}
+.bars{display:flex;flex-direction:column;gap:9px}
+.bar{display:grid;grid-template-columns:minmax(90px,38%) 1fr;align-items:center;gap:10px;font-size:13px}
+.bar .lb{text-align:right;color:var(--txt2);font-family:'Space Mono',monospace;font-size:11.5px;line-height:1.25}
+.bar .tr{display:flex;align-items:center;gap:8px;min-width:0}
+.bar .fill{height:22px;background:var(--preto);border-radius:4px;min-width:3px}
+.bar .v{font-family:'Space Mono',monospace;font-weight:700;font-size:12px;white-space:nowrap}
+.cols{display:flex;align-items:flex-end;gap:12px;height:230px;padding-top:24px;border-bottom:2px solid var(--preto)}
+.col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;min-width:0}
+.col .v{font-family:'Space Mono',monospace;font-weight:700;font-size:11.5px;margin-bottom:6px;white-space:nowrap}
+.col .fill{width:min(70%,64px);background:var(--preto);border-radius:4px 4px 0 0;min-height:3px}
+.colx{display:flex;gap:12px;margin-top:6px}
+.colx span{flex:1;text-align:center;font-family:'Space Mono',monospace;font-size:11px;color:var(--txt2)}
+.calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.calc label{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.04em;color:var(--txt2);display:flex;flex-direction:column;gap:5px}
+.calc input{font:700 16px 'Space Mono',monospace;padding:10px 11px;border-radius:10px;border:1.5px solid var(--bege);background:#fff;color:var(--preto);min-width:0;width:100%}
+.calc input:focus-visible{outline:2px solid var(--laranja);outline-offset:1px;border-color:var(--preto)}
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-top:14px}
+.res .card{background:#fff;border:1.5px solid var(--linha)}
+.res .card.dark{background:var(--preto);border-color:var(--preto)}
+.res .card.dark .num{color:var(--laranja)}
+.hint{font-family:'Space Mono',monospace;font-size:13px;color:var(--txt2);line-height:1.5;margin:0 0 14px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{font-family:'Space Mono',monospace;font-weight:700;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--txt2);text-align:left;padding:8px 10px;border-bottom:2px solid var(--preto);white-space:nowrap}
+td{padding:9px 10px;border-bottom:1px solid var(--linha);vertical-align:top}
+td.r,th.r{text-align:right;font-family:'Space Mono',monospace;font-weight:700;white-space:nowrap}
+.st{font-family:'Space Mono',monospace;font-weight:700;font-size:12px;white-space:nowrap}
+.st.wait{color:var(--laranja)}
+.foot{font-family:'Space Mono',monospace;font-size:11px;color:var(--txt2);text-align:center;margin-top:28px}
+</style>
+</head>
+<body>
+<section id="login">
+  <form class="lg-box" id="f">
+    <img src="assets/logo-negativo.svg" alt="Studio Valp">
+    <h1>Painel financeiro</h1>
+    <p>Acesso restrito</p>
+    <label for="pw">Senha</label>
+    <input type="password" id="pw" autocomplete="current-password" required autofocus>
+    <div class="lg-row"><input type="checkbox" id="lembrar"><label for="lembrar" style="margin:0">Lembrar neste aparelho</label></div>
+    <button class="btn" type="submit">Entrar</button>
+    <div id="erro" role="alert"></div>
+  </form>
+</section>
+
+<main id="app">
+  <header class="hero">
+    <div class="hero-top"><img src="assets/logo-negativo.svg" alt="Studio Valp"><button class="sair" id="sair">Sair</button></div>
+    <h1>Painel financeiro</h1>
+    <p class="lead" id="lead"></p>
+  </header>
+  <div class="wrap">
+    <section class="kpis" id="kpis"></section>
+
+    <section class="card sec">
+      <h2 class="h2">Calculadora de preço</h2>
+      <p class="hint">Preencha com o que o Slicer mostra. Preço mínimo = custo × 3, nunca abaixo de R$ 10 por hora de impressão. Acabamento e pintura entram à parte, pelo seu tempo.</p>
+      <div class="calc">
+        <label>Filamento (gramas)<input type="number" inputmode="decimal" min="0" value="120" data-c="g"></label>
+        <label>Impressão (horas)<input type="number" inputmode="decimal" min="0" step="0.1" value="12" data-c="h"></label>
+        <label>Filamento (R$/kg)<input type="number" inputmode="decimal" min="0" value="100" data-c="kg"></label>
+        <label>Acabamento (horas)<input type="number" inputmode="decimal" min="0" step="0.25" value="0" data-c="ac"></label>
+        <label>Seu tempo (R$/hora)<input type="number" inputmode="decimal" min="0" value="25" data-c="vh"></label>
+        <label>Vai cobrar (R$)<input type="number" inputmode="decimal" min="0" value="30" data-c="cob"></label>
+      </div>
+      <div class="res" id="res"></div>
+      <p class="hint" style="margin:12px 0 0">Custo de produção = filamento + R$ 1,60 por hora de máquina + 10% de margem de falha.</p>
+    </section>
+
+    <section class="grid2 sec">
+      <div class="card"><h2 class="h2">Gasto por categoria</h2><div class="bars" id="cat"></div></div>
+      <div class="card"><h2 class="h2">Gasto por dia</h2><div class="cols" id="dia"></div><div class="colx" id="diax"></div></div>
+    </section>
+
+    <section class="card sec">
+      <h2 class="h2">Entradas de clientes</h2>
+      <div class="tw"><table><thead><tr><th>Cliente</th><th>Descrição</th><th>Data</th><th>Status</th><th class="r">Valor</th></tr></thead><tbody id="ent"></tbody></table></div>
+    </section>
+
+    <section class="card sec">
+      <h2 class="h2">Todos os gastos</h2>
+      <div class="tw"><table><thead><tr><th>Data</th><th>Categoria</th><th>Descrição</th><th class="r">Valor</th></tr></thead><tbody id="gas"></tbody></table></div>
+    </section>
+    <p class="foot" id="foot"></p>
+  </div>
+</main>
+
+<script>
+const P = {"salt":"gO3AW+yDAXRH/pIU0Y0pTg==","iv":"HeEbQ/M8eFKXeI1S","iter":600000,"ct":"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"};
+const b64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+const KEY = 'sv-painel-k';
+async function chave(senha) {
+  const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(senha), 'PBKDF2', false, ['deriveKey']);
+  return crypto.subtle.deriveKey({name: 'PBKDF2', salt: b64(P.salt), iterations: P.iter, hash: 'SHA-256'}, base, {name: 'AES-GCM', length: 256}, true, ['decrypt']);
+}
+async function abrir(k) {
+  const txt = await crypto.subtle.decrypt({name: 'AES-GCM', iv: b64(P.iv)}, k, b64(P.ct));
+  return JSON.parse(new TextDecoder().decode(txt));
+}
+const brl = (v) => new Intl.NumberFormat('pt-BR', {style: 'currency', currency: 'BRL'}).format(v);
+const dt = (s) => s ? s.slice(8, 10) + '/' + s.slice(5, 7) : '—';
+const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+
+function render(D) {
+  const G = D.gastos, E = D.entradas;
+  const sum = (a) => a.reduce((s, x) => s + x.valor, 0);
+  const total = sum(G), maq = sum(G.filter((g) => g.categoria === 'Maquinário'));
+  const rec = sum(E.filter((e) => e.status === 'recebido')), arec = sum(E.filter((e) => e.status === 'a receber'));
+  const saldo = rec - total;
+  const lead = document.getElementById('lead');
+  lead.replaceChildren('Até agora a Studio Valp investiu ', el('b', '', brl(total)), ', sendo ', el('b', '', brl(maq)), ' nas impressoras. Já recebeu ', el('b', '', brl(rec)), ' de clientes e tem ', el('b', '', brl(arec)), ' a receber.');
+  const k = (t, v, s, dark) => { const c = el('div', 'card' + (dark ? ' dark' : '')); c.append(el('h3', '', t), el('div', 'num', v), el('div', 'sub', s)); return c; };
+  document.getElementById('kpis').replaceChildren(
+    k('Gasto total', brl(total), 'Desde ' + dt(G.map((g) => g.data).filter(Boolean).sort()[0]) + '/2026'),
+    k('Sem as máquinas', brl(total - maq), 'Filamento, peças, insumos e taxas'),
+    k('Recebido', brl(rec), 'Já no caixa'),
+    k('A receber', brl(arec), 'Encomendas em aberto'),
+    k('Saldo do negócio', (saldo < 0 ? '−' : '') + brl(Math.abs(saldo)), saldo < 0 ? 'Falta recuperar o investimento' : 'Investimento recuperado', true));
+
+  const cats = Object.entries(G.reduce((m, g) => (m[g.categoria] = (m[g.categoria] || 0) + g.valor, m), {})).sort((a, b) => b[1] - a[1]);
+  const maxc = cats[0][1];
+  document.getElementById('cat').replaceChildren(...cats.map(([c, v]) => {
+    const r = el('div', 'bar'); const tr = el('div', 'tr'); const f = el('div', 'fill');
+    f.style.width = Math.max(2, Math.sqrt(v / maxc) * 72) + '%'; tr.append(f, el('span', 'v', brl(v)));
+    r.append(el('div', 'lb', c), tr); r.title = c + ': ' + brl(v); return r;
+  }));
+  const dias = Object.entries(G.reduce((m, g) => (m[g.data || 'sem data'] = (m[g.data || 'sem data'] || 0) + g.valor, m), {})).sort();
+  const maxd = Math.max(...dias.map((d) => d[1]));
+  document.getElementById('dia').replaceChildren(...dias.map(([d, v]) => {
+    const c = el('div', 'col'); const f = el('div', 'fill'); f.style.height = Math.max(1, v / maxd * 100) * 0.82 + '%';
+    c.append(el('div', 'v', v >= 1000 ? 'R$ ' + (v / 1000).toFixed(1).replace('.', ',') + ' mil' : brl(v)), f); return c;
+  }));
+  document.getElementById('diax').replaceChildren(...dias.map(([d]) => el('span', '', dt(d))));
+
+  document.getElementById('ent').replaceChildren(...E.map((e) => {
+    const tr = el('tr'); tr.append(el('td', '', e.cliente), el('td', '', e.descricao), el('td', 'mono', dt(e.data)),
+      el('td', 'st' + (e.status === 'recebido' ? '' : ' wait'), e.status === 'recebido' ? '✓ Recebido' : '… A receber'), el('td', 'r', brl(e.valor))); return tr;
+  }));
+  document.getElementById('gas').replaceChildren(...[...G].sort((a, b) => (a.data || '').localeCompare(b.data || '') || b.valor - a.valor).map((g) => {
+    const tr = el('tr'); tr.append(el('td', 'mono', dt(g.data)), el('td', '', g.categoria), el('td', '', g.descricao), el('td', 'r', brl(g.valor))); return tr;
+  }));
+  document.getElementById('foot').textContent = 'Studio Valp · uso interno · atualizado em ' + D.atualizado;
+  calc();
+}
+function calc() {
+  const v = {}; document.querySelectorAll('[data-c]').forEach((i) => v[i.dataset.c] = +String(i.value).replace(',', '.') || 0);
+  const custo = (v.g * v.kg / 1000 + v.h * 1.6) * 1.1, minimo = Math.max(custo * 3, v.h * 10), acab = v.ac * v.vh, preco = minimo + acab;
+  const k = (t, val, s, cls, cor) => { const c = el('div', 'card' + (cls ? ' ' + cls : '')); const n = el('div', 'num', val); if (cor) n.style.color = cor; c.append(el('h3', '', t), n, el('div', 'sub', s)); return c; };
+  const out = [k('Custo de produção', brl(custo), `Filamento ${brl(v.g * v.kg / 1000)} + máquina ${brl(v.h * 1.6)} + 10% falha`),
+    k('Preço sugerido', brl(preco), acab ? `Mínimo ${brl(minimo)} + acabamento ${brl(acab)}` : 'Maior entre custo × 3 e R$ 10/hora', 'dark')];
+  if (v.cob > 0) { const r = v.cob - custo - acab;
+    out.push(k(r >= 0 ? 'Lucro com esse preço' : 'Prejuízo com esse preço', (r < 0 ? '−' : '') + brl(Math.abs(r)), v.cob < preco ? `${brl(preco - v.cob)} abaixo do sugerido` : 'No preço sugerido ou acima', '', r < 0 ? '#DD4814' : '')); }
+  document.getElementById('res').replaceChildren(...out);
+}
+document.querySelectorAll('[data-c]').forEach((i) => i.addEventListener('input', calc));
+
+async function entrar(k, salvar) {
+  const D = await abrir(k);
+  if (salvar) localStorage.setItem(KEY, JSON.stringify(Array.from(new Uint8Array(await crypto.subtle.exportKey('raw', k)))));
+  document.getElementById('login').style.display = 'none'; document.getElementById('app').style.display = 'block';
+  render(D);
+}
+document.getElementById('f').addEventListener('submit', async (ev) => {
+  ev.preventDefault(); const erro = document.getElementById('erro'); erro.textContent = 'Abrindo…';
+  try { await entrar(await chave(document.getElementById('pw').value), document.getElementById('lembrar').checked); erro.textContent = ''; }
+  catch (e) { erro.textContent = 'Senha incorreta.'; }
+});
+document.getElementById('sair').addEventListener('click', () => { localStorage.removeItem(KEY); location.reload(); });
+(async () => { const s = localStorage.getItem(KEY); if (!s) return;
+  try { const k = await crypto.subtle.importKey('raw', new Uint8Array(JSON.parse(s)), 'AES-GCM', false, ['decrypt']); await entrar(k, false); }
+  catch (e) { localStorage.removeItem(KEY); } })();
+</script>
+</body>
+</html>
