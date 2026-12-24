@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Studio Valp · Links</title>
+<meta name="description" content="Studio Valp: estúdio de design e impressão 3D em Fortaleza. Da ideia ao objeto, camada por camada.">
+<meta property="og:title" content="Studio Valp · Da ideia ao objeto. Camada por camada.">
+<meta property="og:image" content="https://studiovalp.com.br/img/og.png">
+<meta name="theme-color" content="#0B0A0B">
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Space+Mono:wght@400;700&display=swap">
+<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
+<style>
+:root{--k:#0B0A0B;--k2:#161415;--c:#EBE5DA;--o:#DD4814;--b:#BCAD8B;--line:rgba(235,229,218,.14)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--k);color:var(--c);-webkit-text-size-adjust:100%}
+body{font-family:'Archivo',sans-serif;font-stretch:115%;overflow-x:hidden;
+  background:
+   repeating-linear-gradient(0deg,transparent 0 5px,rgba(235,229,218,.035) 5px 6px),
+   radial-gradient(120% 60% at 50% 0%,#241310 0%,var(--k) 60%)}
+.m{font-family:'Space Mono',monospace;font-stretch:100%}
+.wrap{max-width:460px;margin:0 auto;padding:calc(22px + env(safe-area-inset-top)) 20px 40px}
+header{display:flex;justify-content:space-between;align-items:center}
+header img{width:132px;height:auto;display:block}
+header .m{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--b);display:flex;align-items:center;gap:8px}
+header .m i{width:8px;height:8px;border-radius:50%;background:var(--o);display:inline-block;animation:pulse 1.6s ease-in-out infinite}
+
+.obj{position:relative;height:300px;margin:6px -20px 0}
+.obj model-viewer{width:100%;height:100%;--poster-color:transparent;background:transparent}
+.obj .lab{position:absolute;left:20px;right:20px;bottom:8px;display:flex;justify-content:space-between;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--b)}
+h1{font-weight:900;font-stretch:125%;line-height:.92;letter-spacing:-.01em;font-size:clamp(38px,11vw,52px);text-transform:uppercase;margin-top:4px}
+h1 span{display:block;color:var(--o)}
+.sub{margin-top:14px;font-size:14px;line-height:1.55;color:var(--b)}
+.band{margin:26px -20px 0;background:var(--o);color:var(--k);overflow:hidden;white-space:nowrap;border-block:1px solid var(--k)}
+.band div{display:inline-flex;gap:28px;padding:12px 0;animation:roll 22s linear infinite;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.band span::after{content:"✦";margin-left:28px}
+nav{margin-top:28px;display:flex;flex-direction:column;gap:12px}
+a.l{position:relative;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:16px;padding:18px 18px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(180deg,rgba(235,229,218,.06),rgba(235,229,218,.02));color:var(--c);text-decoration:none;overflow:hidden;transition:transform .2s cubic-bezier(.2,.7,.2,1),border-color .2s}
+a.l .n{font-size:12px;color:var(--b);width:22px}
+a.l b{display:block;font-weight:800;font-size:19px;letter-spacing:.005em;text-transform:uppercase}
+a.l small{display:block;margin-top:4px;font-size:12.5px;color:var(--b)}
+a.l svg.ar{width:22px;height:22px;transition:transform .2s}
+a.l:hover,a.l:focus-visible{border-color:var(--c);transform:translateY(-2px)}
+a.l:hover svg.ar{transform:translate(3px,-3px)}
+a.l:focus-visible{outline:3px solid var(--o);outline-offset:3px}
+a.wa{background:var(--o);border-color:var(--o);color:var(--k);padding:24px 18px}
+a.wa .n,a.wa small{color:var(--k)}
+a.wa b{font-size:22px}
+a.wa::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 5px,rgba(11,10,11,.07) 5px 6px);pointer-events:none}
+.tit{margin-top:36px;display:flex;justify-content:space-between;align-items:baseline;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--b)}
+.tit a{color:var(--c)}
+.gal{margin:12px -20px 0;padding:0 20px 6px;display:grid;grid-auto-flow:column;grid-auto-columns:62%;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.gal::-webkit-scrollbar{display:none}
+.gal a{scroll-snap-align:start;color:var(--c);text-decoration:none}
+.gal img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:14px;display:block;background:var(--k2)}
+.gal span{display:block;margin-top:8px;font-size:12px;color:var(--b)}
+footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:space-between;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--b)}
+.rv{opacity:0;transform:translateY(14px);animation:up .7s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes up{to{opacity:1;transform:none}}
+@keyframes roll{to{transform:translateX(-50%)}}
+@keyframes pulse{50%{opacity:.35}}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;animation:none}.band div,header .m i{animation:none}a.l,a.l svg.ar{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="rv">
+    <img src="/img/logo-horizontal-negativo.svg" alt="Studio Valp">
+    <span class="m"><i aria-hidden="true"></i>Imprimindo agora</span>
+  </header>
+
+  <div class="obj rv" style="animation-delay:.1s">
+    <model-viewer src="/img/v_camadas.glb" alt="O V do Studio Valp em 3D, feito de camadas" camera-controls auto-rotate auto-rotate-delay="0" rotation-per-second="24deg" interaction-prompt="none" shadow-intensity="0.7" exposure="1.1" camera-orbit="-25deg 78deg auto" disable-zoom></model-viewer>
+    <div class="lab m"><span>Estúdio de design 3D</span><span>Gire com o dedo</span></div>
+  </div>
+
+  <h1 class="rv" style="animation-delay:.2s">Da ideia ao objeto.<span>Camada por camada.</span></h1>
+  <p class="sub m rv" style="animation-delay:.28s">Peças sob medida, esculturas e brindes com a sua marca. Feito em Fortaleza.</p>
+
+  <div class="band m" aria-hidden="true"><div>
+    <span>Design sob medida</span><span>Protótipo antes da peça final</span><span>PLA · PETG</span><span>Esculturas a partir de foto</span><span>Brindes com a sua marca</span>
+    <span>Design sob medida</span><span>Protótipo antes da peça final</span><span>PLA · PETG</span><span>Esculturas a partir de foto</span><span>Brindes com a sua marca</span>
+  </div></div>
+
+  <nav>
+    <a class="l wa rv" style="animation-delay:.36s" href="https://wa.me/5585996170249?text=Oi%21%20Vim%20pelo%20Instagram%20do%20Studio%20Valp%20e%20queria%20fazer%20um%20projeto." rel="noopener">
+      <span class="n m">01</span>
+      <span><b>Fazer um projeto</b><small class="m">WhatsApp · (85) 99617-0249</small></span>
+      <svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+    </a>
+    <a class="l rv" style="animation-delay:.44s" href="https://studiovalp.com.br/">
+      <span class="n m">02</span>
+      <span><b>Site</b><small class="m">Trabalhos, processo e loja</small></span>
+      <svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+    </a>
+    <a class="l rv" style="animation-delay:.52s" href="https://www.instagram.com/studiovalp/" rel="noopener">
+      <span class="n m">03</span>
+      <span><b>Instagram</b><small class="m">@studiovalp · bastidores</small></span>
+      <svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+    </a>
+  </nav>
+
+  <div class="tit m rv" style="animation-delay:.6s"><span>Saiu da impressora</span><a href="https://studiovalp.com.br/#trabalhos">Ver tudo</a></div>
+  <div class="gal rv" style="animation-delay:.66s">
+    <a href="https://studiovalp.com.br/#trabalhos"><img src="/img/obra_busto.jpg" alt="Escultura de busto impressa em 3D a partir de foto" loading="lazy"><span class="m">Escultura a partir de foto</span></a>
+    <a href="https://studiovalp.com.br/#trabalhos"><img src="/img/valp_003.jpg" alt="Luminária em camadas acesa" loading="lazy"><span class="m">Luminária em camadas</span></a>
+    <a href="https://studiovalp.com.br/#trabalhos"><img src="/img/valp_010.jpg" alt="Dragão articulado laranja" loading="lazy"><span class="m">Dragão articulado</span></a>
+    <a href="https://studiovalp.com.br/empresas.html"><img src="/img/biz_B01.jpg" alt="Brinde com a marca da empresa" loading="lazy"><span class="m">Brindes com a sua marca</span></a>
+  </div>
+
+  <footer class="m"><span>Fortaleza · CE</span><span>Se dá pra imaginar, dá pra imprimir.</span></footer>
+</div>
+<script src="/js/cliques.js" defer></script>
+</body>
+</html>
